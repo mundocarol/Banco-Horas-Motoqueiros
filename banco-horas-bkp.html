@@ -14,7 +14,6 @@
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
-
   .topbar {
     background: #0f172a; color: white;
     padding: 14px 32px;
@@ -82,28 +81,58 @@
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 20px; gap: 16px; flex-wrap: wrap;
   }
-  .search-box { position: relative; flex: 1; max-width: 420px; }
-  .search-box input {
-    width: 100%; padding: 12px 16px 12px 42px;
-    border: 1px solid #d1d9e3; background: white;
-    border-radius: 10px; font-size: 14px; font-family: inherit;
-    color: #0f172a; transition: all 0.18s;
+
+  /* CHIPS DE FILTRO */
+  .chips-wrap {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e3e8ef;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    align-items: center;
   }
-  .search-box input:focus {
-    outline: none; border-color: #1d4ed8;
-    box-shadow: 0 0 0 3px rgba(29,78,216,0.1);
+  .chips-label {
+    font-size: 11px; font-weight: 700; color: #64748b;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    margin-right: 4px;
   }
-  .search-box::before {
-    content: ''; position: absolute; left: 14px; top: 50%;
-    transform: translateY(-50%); width: 16px; height: 16px;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='11' cy='11' r='8'%3e%3c/circle%3e%3cpath d='m21 21-4.35-4.35'%3e%3c/path%3e%3c/svg%3e");
-    background-size: cover; opacity: 0.6;
+  .chip {
+    background: #f1f5f9; color: #475569;
+    border: 1px solid #e2e8f0;
+    padding: 7px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    font-family: inherit; cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .chip:hover { background: #e2e8f0; color: #0f172a; }
+  .chip.active {
+    background: #1d4ed8; color: white; border-color: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(29,78,216,0.25);
+  }
+  .chip.all {
+    background: white;
+  }
+  .chip.all.active {
+    background: #0f172a; color: white; border-color: #0f172a;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 980px) {
+    .cards-grid { grid-template-columns: 1fr; }
   }
 
   .emp-card {
     background: white; padding: 22px 24px; border-radius: 14px;
     border: 1px solid #e3e8ef; box-shadow: 0 2px 8px rgba(15,23,42,0.06);
-    margin-bottom: 14px; transition: all 0.2s ease;
+    transition: all 0.2s ease;
+    display: flex; flex-direction: column;
   }
   .emp-card:hover {
     box-shadow: 0 6px 20px rgba(15,23,42,0.1);
@@ -133,13 +162,8 @@
     list-style: none; padding-left: 0;
     font-size: 12px; color: #7f1d1d;
   }
-  .dup-alert li {
-    padding: 3px 0;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .dup-alert li::before {
-    content: '•'; font-weight: bold;
-  }
+  .dup-alert li { padding: 3px 0; display: flex; align-items: center; gap: 6px; }
+  .dup-alert li::before { content: '•'; font-weight: bold; }
 
   .emp-header {
     display: flex; justify-content: space-between; align-items: flex-start;
@@ -163,6 +187,14 @@
     font-size: 12px; font-weight: 600;
     display: inline-flex; align-items: center; gap: 6px;
     letter-spacing: -0.1px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .badge.clickable { cursor: pointer; }
+  .badge.clickable:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15,23,42,0.12);
   }
   .badge small {
     display: block; font-size: 10px; font-weight: 500;
@@ -175,6 +207,7 @@
   .badge.bh strong, .badge.he strong { font-size: 14px; }
   .badge.fer { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
   .badge.fer.ok { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .badge.fer.clickable:hover { background: #fef3c7; }
 
   .ferias-status {
     display: flex; align-items: center; gap: 12px;
@@ -211,6 +244,7 @@
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 8px;
     padding-top: 14px; border-top: 1px solid #f1f5f9;
+    margin-top: auto;
   }
   .btn-tool {
     padding: 10px 14px; border-radius: 8px;
@@ -299,7 +333,6 @@
   .btn-sm.warn:hover { background: #b45309; }
   .btn-sm:disabled { opacity: 0.4; cursor: not-allowed; }
 
-  /* MODAL */
   .modal {
     display: none; position: fixed; inset: 0;
     background: rgba(15,23,42,0.65);
@@ -328,9 +361,7 @@
   .modal-head .title-wrap { flex: 1; min-width: 200px; }
   .modal-head h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
   .modal-head .sub { font-size: 12px; color: #64748b; font-weight: 400; margin-top: 2px; }
-  .modal-head-actions {
-    display: flex; gap: 8px; align-items: center;
-  }
+  .modal-head-actions { display: flex; gap: 8px; align-items: center; }
   .modal-close {
     background: none; border: none; color: #94a3b8;
     font-size: 24px; cursor: pointer;
@@ -358,7 +389,7 @@
     background: white; color: #0f172a;
   }
 
-  .modal-body { padding: 24px 26px; max-height: 65vh; overflow-y: auto; }
+  .modal-body { padding: 24px 26px; max-height: 70vh; overflow-y: auto; }
 
   .section {
     background: #f8fafc;
@@ -381,85 +412,74 @@
     font-weight: 600;
   }
 
-  .row-item {
+  .existing-item {
     display: grid;
-    gap: 8px;
-    align-items: center;
-    background: white;
-    padding: 10px 12px;
-    border: 1px solid #e3e8ef;
-    border-radius: 8px;
-    margin-bottom: 6px;
-  }
-  .row-item.falta { grid-template-columns: 1.5fr 2fr 2fr 40px; }
-  .row-item.folga { grid-template-columns: 1.5fr 2fr 2fr 40px; }
-  .row-item.feriado { grid-template-columns: 1.5fr 3fr 40px; }
-  .row-item.advertencia { grid-template-columns: 1.5fr 4fr 40px; }
-
-  .row-item input, .row-item select {
-    padding: 8px 10px; border: 1px solid #d1d9e3;
-    border-radius: 6px; font-size: 13px; font-family: inherit;
-    background: white; color: #0f172a; width: 100%;
-  }
-  .row-item input:focus, .row-item select:focus {
-    outline: none; border-color: #1d4ed8;
-    box-shadow: 0 0 0 2px rgba(29,78,216,0.08);
-  }
-
-  .row-del {
-    width: 32px; height: 32px;
-    background: #fef2f2; color: #dc2626;
-    border: 1px solid #fecaca;
-    border-radius: 6px; cursor: pointer;
-    font-size: 14px; font-weight: bold;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.15s;
-  }
-  .row-del:hover { background: #fee2e2; border-color: #fca5a5; }
-
-  .empty-row {
-    text-align: center; padding: 20px;
-    color: #94a3b8; font-size: 13px;
-    font-style: italic;
-  }
-
-  .add-btn {
-    background: white; color: #1d4ed8;
-    border: 1px dashed #93c5fd;
-    padding: 10px 18px; border-radius: 8px;
-    font-size: 13px; font-weight: 600;
-    cursor: pointer; font-family: inherit;
-    transition: all 0.15s;
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-  .add-btn:hover { background: #eff6ff; border-color: #1d4ed8; }
-
-  /* HORA EXTRA — histórico pagamentos */
-  .he-line {
-    display: grid;
-    grid-template-columns: 1fr 1fr 2fr 2fr 100px;
-    gap: 10px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
     align-items: center;
     background: white;
     padding: 12px 14px;
     border: 1px solid #e3e8ef;
     border-radius: 8px;
     margin-bottom: 6px;
+  }
+  .existing-item .info {
+    display: flex; flex-direction: column; gap: 4px;
     font-size: 13px;
   }
-  .he-line.pago {
-    background: #f0fdf4;
-    border-color: #bbf7d0;
+  .existing-item .info .main { font-weight: 700; color: #0f172a; }
+  .existing-item .info .sub { font-size: 12px; color: #64748b; }
+  .existing-item .acoes { display: flex; gap: 6px; }
+  .existing-item .acoes button {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid #e2e8f0; background: white; color: #475569;
+    cursor: pointer; font-size: 14px; transition: all 0.15s;
   }
-  .he-line.pagamento {
-    background: #fffbeb;
-    border-color: #fde68a;
+  .existing-item .acoes button.edit:hover { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+  .existing-item .acoes button.del:hover { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
+
+  .existing-item.pago { background: #f0fdf4; border-color: #bbf7d0; }
+  .existing-item.pagamento { background: #fffbeb; border-color: #fde68a; }
+
+  .new-form {
+    background: #eff6ff;
+    border: 2px dashed #93c5fd;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 8px;
   }
-  .he-line .valor { font-weight: 700; font-size: 15px; }
-  .he-line .valor.pos { color: #d97706; }
-  .he-line .valor.neg { color: #16a34a; }
-  .he-line .info { font-size: 12px; color: #64748b; }
-  .he-line .info b { color: #0f172a; }
+  .new-form .new-title {
+    font-size: 13px; font-weight: 700; color: #1e40af;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .new-form .fields-grid { display: grid; gap: 10px; margin-bottom: 14px; }
+  .new-form .fields-grid.falta { grid-template-columns: 1.5fr 2fr 2fr; }
+  .new-form .fields-grid.folga { grid-template-columns: 1.5fr 2fr 2fr; }
+  .new-form .fields-grid.feriado { grid-template-columns: 1.5fr; }
+  .new-form .fields-grid.advertencia { grid-template-columns: 1.5fr 3fr; }
+  .new-form .fields-grid.ferias { grid-template-columns: 1.5fr 1fr 1.5fr; }
+  .new-form .fields-grid.bancohe { grid-template-columns: 1fr 1fr 2fr; }
+
+  .new-form input, .new-form select {
+    padding: 10px 12px; border: 1px solid #93c5fd;
+    border-radius: 8px; font-size: 13px; font-family: inherit;
+    background: white; color: #0f172a; width: 100%;
+  }
+  .new-form input:focus, .new-form select:focus {
+    outline: none; border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
+  }
+  .new-form .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .empty-row {
+    text-align: center; padding: 20px;
+    color: #94a3b8; font-size: 13px;
+    font-style: italic;
+  }
 
   .he-resumo {
     background: #f1f5f9;
@@ -469,9 +489,53 @@
     margin-top: 12px;
     display: flex; justify-content: space-between; align-items: center;
     font-weight: 700; font-size: 14px;
+    flex-wrap: wrap; gap: 12px;
   }
 
-  /* TOAST */
+  .mini-modal {
+    position: fixed; inset: 0;
+    background: rgba(15,23,42,0.7);
+    z-index: 2000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .mini-modal-box {
+    background: white;
+    border-radius: 14px;
+    max-width: 500px; width: 100%;
+    padding: 24px 26px;
+    box-shadow: 0 24px 60px rgba(15,23,42,0.4);
+    animation: modalIn 0.2s ease;
+  }
+  .mini-modal-box h4 {
+    font-size: 15px; font-weight: 700; color: #0f172a;
+    margin-bottom: 16px; padding-bottom: 12px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .mini-modal-box .fields {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .mini-modal-box .fields label {
+    font-size: 11px; font-weight: 600; color: #475569;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    margin-bottom: 4px; display: block;
+  }
+  .mini-modal-box .fields input,
+  .mini-modal-box .fields select {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid #d1d9e3; border-radius: 8px;
+    font-size: 14px; font-family: inherit;
+  }
+  .mini-modal-box .fields input:focus,
+  .mini-modal-box .fields select:focus {
+    outline: none; border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29,78,216,0.1);
+  }
+  .mini-modal-box .actions {
+    display: flex; gap: 10px; justify-content: flex-end;
+  }
+
   .toast {
     position: fixed; bottom: 24px; right: 24px;
     background: #0f172a; color: white;
@@ -501,6 +565,90 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  .rel-contab {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    background: #f8fafc;
+    border: 1px solid #dbe1ea;
+    border-radius: 10px;
+    padding: 20px 22px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    color: #0f172a;
+  }
+
+  /* RELATÓRIO ENXUTO */
+  .rel-header {
+    text-align: center;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  .rel-header h2 {
+    font-size: 18px; font-weight: 800; color: #0f172a;
+    letter-spacing: -0.3px;
+  }
+  .rel-header .periodo {
+    color: #475569; font-size: 13px; margin-top: 6px;
+  }
+  .rel-header .gerado {
+    color: #94a3b8; font-size: 11px;
+    margin-top: 4px;
+  }
+  .rel-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .rel-card {
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    background: white;
+  }
+  .rel-card .lbl {
+    font-size: 10px; font-weight: 700; color: #64748b;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .rel-card .val {
+    font-size: 22px; font-weight: 800;
+    color: #0f172a;
+  }
+  .rel-card.blue { background: #eff6ff; border-color: #bfdbfe; }
+  .rel-card.blue .lbl { color: #1e40af; }
+  .rel-card.blue .val { color: #1e40af; }
+  .rel-card.amber { background: #fffbeb; border-color: #fde68a; }
+  .rel-card.amber .lbl { color: #92400e; }
+  .rel-card.amber .val { color: #d97706; }
+  .rel-card.red { background: #fef2f2; border-color: #fecaca; }
+  .rel-card.red .lbl { color: #991b1b; }
+  .rel-card.red .val { color: #dc2626; }
+  .rel-card.green { background: #f0fdf4; border-color: #bbf7d0; }
+  .rel-card.green .lbl { color: #166534; }
+  .rel-card.green .val { color: #15803d; }
+  .rel-card.gray { background: #f8fafc; border-color: #e2e8f0; }
+  .rel-card.gray .val { color: #475569; }
+
+  .rel-secao {
+    margin-bottom: 22px;
+  }
+  .rel-secao-title {
+    font-size: 13px; font-weight: 700; color: #0f172a;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .rel-secao-title .tag {
+    background: #f1f5f9; color: #475569;
+    font-size: 10px; padding: 2px 8px; border-radius: 10px;
+    font-weight: 700;
+  }
+
   @media (max-width: 768px) {
     .content { padding: 16px; }
     .topbar { padding: 12px 16px; }
@@ -508,8 +656,14 @@
     .emp-header { flex-direction: column; }
     .stats-row { grid-template-columns: repeat(2, 1fr); }
     .modal-body { padding: 18px; }
-    .search-box { max-width: 100%; }
     .actions-grid { grid-template-columns: repeat(2, 1fr); }
+    .new-form .fields-grid.falta,
+    .new-form .fields-grid.folga,
+    .new-form .fields-grid.feriado,
+    .new-form .fields-grid.advertencia,
+    .new-form .fields-grid.ferias,
+    .new-form .fields-grid.bancohe { grid-template-columns: 1fr; }
+    .rel-cards { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -528,23 +682,21 @@
     <button class="tab active" data-pane="banco">📊 Banco de Horas</button>
     <button class="tab" data-pane="funcs">👥 Gerenciar Pessoas</button>
     <button class="tab" data-pane="inativos">📁 Inativos</button>
+    <button class="tab" data-pane="contab">📤 Relatório Contabilidade</button>
   </div>
 </div>
 
 <div class="content">
 
-  <!-- ============ BANCO ============ -->
   <div class="pane active" id="pane-banco">
-    <div class="toolbar">
-      <div class="search-box">
-        <input type="text" id="filtro-nome" placeholder="Buscar por nome..." oninput="filtrarFuncionarios()">
-      </div>
+    <div class="chips-wrap" id="chips-wrap">
+      <span class="chips-label">Filtrar por pessoa:</span>
+      <button class="chip all active" onclick="filtrarPor('')">👥 Todos</button>
     </div>
     <div class="loading" id="load-banco"><span class="spinner"></span> Carregando...</div>
-    <div id="lista-funcionarios"></div>
+    <div id="lista-funcionarios" class="cards-grid"></div>
   </div>
 
-  <!-- ============ FUNCIONÁRIOS ============ -->
   <div class="pane" id="pane-funcs">
     <div class="form-card">
       <h3 id="form-func-title">Nova Pessoa</h3>
@@ -574,7 +726,6 @@
     </div>
   </div>
 
-  <!-- ============ INATIVOS ============ -->
   <div class="pane" id="pane-inativos">
     <div class="form-card">
       <h3>Desligados</h3>
@@ -585,9 +736,35 @@
     </div>
   </div>
 
+  <div class="pane" id="pane-contab">
+    <div class="form-card">
+      <h3>📤 Relatório Mensal para Contabilidade</h3>
+      <p style="color:#64748b; font-size:13px; margin-bottom:16px">
+        Texto simples e objetivo, organizado por funcionário. Só aparece funcionário que
+        <b>tiver</b> falta sem atestado ou saldo de hora extra diferente de zero no mês.
+      </p>
+      <div class="form-grid">
+        <div class="field">
+          <label>Mês</label>
+          <select id="contab-mes"></select>
+        </div>
+        <div class="field">
+          <label>Ano</label>
+          <select id="contab-ano"></select>
+        </div>
+      </div>
+      <button class="btn-sm primary" onclick="gerarRelatorioContab()">📄 Gerar Relatório</button>
+    </div>
+
+    <div class="form-card">
+      <div id="contab-output">
+        <div class="empty"><span class="empty-icon">📤</span>Selecione o mês e clique em Gerar.</div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
-<!-- MODAL -->
 <div class="modal" id="modal">
   <div class="modal-box" id="modal-box">
     <div class="modal-head">
@@ -596,7 +773,6 @@
         <div class="sub" id="modal-sub"></div>
       </div>
       <div class="modal-head-actions">
-        <button class="btn-sm primary" id="modal-save-btn" style="display:none;" onclick="salvarModalAtual()">💾 Salvar</button>
         <button class="modal-close" onclick="fecharModal()">×</button>
       </div>
     </div>
@@ -604,6 +780,8 @@
     <div class="modal-body" id="modal-body"></div>
   </div>
 </div>
+
+<div id="mini-modal-root"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -626,35 +804,22 @@ if (!sessUser || sessTipo !== 'admin') location.href = 'index.html';
 let cadastro = [], controle = [], faltas = [], advertencias = [];
 let feriados = [], folgas = [], ferias = [];
 let funcionarios = [];
-let filtroNome = '';
+let filtroIdAtivo = ''; // '' = todos; senão = id específico
 
-// Estado do modal atual
 let modal = {
-  tipo: null,       // 'faltas' | 'folgas' | 'feriados' | 'bancohe' | 'advertencias' | 'ferias' | 'relatorio'
-  empId: null,
-  empNome: '',
-  mes: '',
-  ano: '',
-  // Dados carregados do mês
-  originais: [],
-  atuais: [],
-  // Controle especial (Banco/HE)
-  ctrlOriginais: [],
-  ctrlAtuais: [],
-  // Filtro de relatório
-  relFiltro: 'mes',
-  relInicio: '',
-  relFim: ''
+  tipo: null, empId: null, empNome: '',
+  mes: '', ano: ''
 };
 
 /* ============================================================
    HELPERS
    ============================================================ */
-function toast(msg, tipo='ok') {
+function toast(msg, tipo) {
+  tipo = tipo || 'ok';
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.className = 'toast show ' + tipo;
-  setTimeout(() => el.className = 'toast', 4000);
+  setTimeout(function() { el.className = 'toast'; }, 4000);
 }
 
 function parseNum(v) {
@@ -666,10 +831,10 @@ function parseNum(v) {
 function fmtHoras(h) { return h.toFixed(2).replace('.', ',') + 'h'; }
 
 function getDayOfWeek(dateStr) {
-  if (!dateStr || !dateStr.includes('/')) return '';
+  if (!dateStr || dateStr.indexOf('/') === -1) return '';
   try {
-    const [d,m,y] = dateStr.split('/');
-    const dt = new Date(parseInt(y), parseInt(m)-1, parseInt(d));
+    var p = dateStr.split('/');
+    var dt = new Date(parseInt(p[2]), parseInt(p[1])-1, parseInt(p[0]));
     return ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][dt.getDay()];
   } catch(e) { return ''; }
 }
@@ -677,27 +842,27 @@ function getDayOfWeek(dateStr) {
 function dataToNum(dateStr) {
   if (!dateStr) return 0;
   try {
-    const [d,m,y] = dateStr.split('/');
-    return new Date(parseInt(y), parseInt(m)-1, parseInt(d)).getTime();
+    var p = dateStr.split('/');
+    return new Date(parseInt(p[2]), parseInt(p[1])-1, parseInt(p[0])).getTime();
   } catch(e) { return 0; }
 }
 
 function diffDias(dateStr) {
   if (!dateStr) return 0;
   try {
-    const [d,m,y] = dateStr.split('/');
-    const dt = new Date(parseInt(y), parseInt(m)-1, parseInt(d));
-    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    var p = dateStr.split('/');
+    var dt = new Date(parseInt(p[2]), parseInt(p[1])-1, parseInt(p[0]));
+    var hoje = new Date(); hoje.setHours(0,0,0,0);
     return Math.floor((hoje - dt) / (1000*3600*24));
   } catch(e) { return 0; }
 }
 
 function addMeses(dateStr, meses) {
   try {
-    const [d,m,y] = dateStr.split('/');
-    const dt = new Date(parseInt(y), parseInt(m)-1, parseInt(d));
+    var p = dateStr.split('/');
+    var dt = new Date(parseInt(p[2]), parseInt(p[1])-1, parseInt(p[0]));
     dt.setMonth(dt.getMonth() + meses);
-    return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}`;
+    return String(dt.getDate()).padStart(2,'0') + '/' + String(dt.getMonth()+1).padStart(2,'0') + '/' + dt.getFullYear();
   } catch(e) { return ''; }
 }
 
@@ -707,49 +872,64 @@ function escapeHtml(s) {
 }
 
 function getMesesOptions(selecionado) {
-  const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  return meses.map((m,i) => {
-    const val = String(i+1).padStart(2,'0');
-    return `<option value="${val}" ${val === selecionado ? 'selected' : ''}>${m} - ${val}</option>`;
-  }).join('');
+  var meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  var out = '';
+  for (var i = 0; i < meses.length; i++) {
+    var val = String(i+1).padStart(2,'0');
+    out += '<option value="' + val + '"' + (val === selecionado ? ' selected' : '') + '>' + meses[i] + '</option>';
+  }
+  return out;
 }
 
 function getAnosOptions(selecionado) {
-  const now = new Date();
-  const anos = [];
-  for (let y = now.getFullYear() - 3; y <= now.getFullYear() + 1; y++) anos.push(y);
-  return anos.map(y => `<option value="${y}" ${y == selecionado ? 'selected' : ''}>${y}</option>`).join('');
+  var now = new Date();
+  var out = '';
+  for (var y = now.getFullYear() - 3; y <= now.getFullYear() + 1; y++) {
+    out += '<option value="' + y + '"' + (String(y) === String(selecionado) ? ' selected' : '') + '>' + y + '</option>';
+  }
+  return out;
 }
 
 function mesPadrao() {
-  const d = new Date();
-  const mesAtual = d.getMonth() + 1;
-  const anoAtual = d.getFullYear();
+  var d = new Date();
+  var mesAtual = d.getMonth() + 1;
+  var anoAtual = d.getFullYear();
   if (mesAtual === 1) return { mes: '12', ano: String(anoAtual - 1) };
   return { mes: String(mesAtual - 1).padStart(2,'0'), ano: String(anoAtual) };
+}
+
+function nomeMes(mes) {
+  var meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  return meses[parseInt(mes) - 1] || mes;
+}
+
+function primeiroEUltimoNome(nome) {
+  var p = nome.trim().split(/\s+/);
+  if (p.length === 1) return p[0];
+  return p[0] + ' ' + p[p.length - 1];
 }
 
 /* ============================================================
    API
    ============================================================ */
 async function lerAba(nome) {
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${nome}!A2:Z?key=${API_KEY}`;
-  const resp = await fetch(url);
+  var url = 'https://sheets.googleapis.com/v4/spreadsheets/' + SHEET_ID + '/values/' + nome + '!A2:Z?key=' + API_KEY;
+  var resp = await fetch(url);
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
   return (await resp.json()).values || [];
 }
 
-async function api(action, payload = {}) {
+async function api(action, payload) {
+  payload = payload || {};
   try {
-    const resp = await fetch(API_URL, {
+    var resp = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action, ...payload })
+      body: JSON.stringify(Object.assign({ action: action }, payload))
     });
     if (!resp.ok) return { ok:false, error: 'HTTP ' + resp.status };
     return await resp.json();
   } catch (e) {
-    console.error('Erro na API:', e);
     return { ok:false, error: 'Falha de conexão: ' + e.message };
   }
 }
@@ -758,91 +938,105 @@ async function api(action, payload = {}) {
    CARREGAR DADOS
    ============================================================ */
 async function carregarCadastro() {
-  const linhas = await lerAba('Cadastro');
-  cadastro = linhas.map((r, i) => ({
-    id: (r[0]||'').toString().trim().toLowerCase(),
-    nome: (r[1]||'').toString().trim(),
-    tipo: (r[2]||'').toString().trim().toLowerCase(),
-    senha: (r[3]||'').toString().trim(),
-    status: (r[4]||'').toString().trim().toLowerCase(),
-    data_admissao: (r[5]||'').toString().trim(),
-    data_desligamento: (r[6]||'').toString().trim(),
-    observacao: (r[7]||'').toString().trim(),
-    _row: i + 2
-  })).filter(c => c.id);
+  var linhas = await lerAba('Cadastro');
+  cadastro = linhas.map(function(r, i) {
+    return {
+      id: (r[0]||'').toString().trim().toLowerCase(),
+      nome: (r[1]||'').toString().trim(),
+      tipo: (r[2]||'').toString().trim().toLowerCase(),
+      senha: (r[3]||'').toString().trim(),
+      status: (r[4]||'').toString().trim().toLowerCase(),
+      data_admissao: (r[5]||'').toString().trim(),
+      data_desligamento: (r[6]||'').toString().trim(),
+      observacao: (r[7]||'').toString().trim(),
+      _row: i + 2
+    };
+  }).filter(function(c) { return c.id; });
   funcionarios = cadastro
-    .filter(c => c.tipo === 'funcionario' && c.status === 'ativo')
-    .sort((a,b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    .filter(function(c) { return c.tipo === 'funcionario' && c.status === 'ativo'; })
+    .sort(function(a,b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
 }
 
 async function carregarControle() {
-  const linhas = await lerAba('Controle');
-  controle = linhas.map((r, i) => ({
-    funcionario: (r[0]||'').toString().trim(),
-    mesAno: (r[1]||'').toString().trim(),
-    saldoBanco: parseNum(r[2]),
-    saldoBancoRaw: (r[2]||'').toString().trim(),
-    horaExtra: parseNum(r[3]),
-    horaExtraRaw: (r[3]||'').toString().trim(),
-    observacao: (r[4]||'').toString().trim(),
-    _row: i + 2
-  })).filter(c => c.funcionario);
+  var linhas = await lerAba('Controle');
+  controle = linhas.map(function(r, i) {
+    return {
+      funcionario: (r[0]||'').toString().trim(),
+      mesAno: (r[1]||'').toString().trim(),
+      saldoBanco: parseNum(r[2]),
+      saldoBancoRaw: (r[2]||'').toString().trim(),
+      horaExtra: parseNum(r[3]),
+      horaExtraRaw: (r[3]||'').toString().trim(),
+      observacao: (r[4]||'').toString().trim(),
+      _row: i + 2
+    };
+  }).filter(function(c) { return c.funcionario; });
 }
 
 async function carregarFaltas() {
-  const linhas = await lerAba('Faltas');
-  faltas = linhas.map((r, i) => ({
-    funcionario: (r[0]||'').toString().trim(),
-    data: (r[1]||'').toString().trim(),
-    comAtestado: r[2] === '1',
-    observacao: (r[3]||'').toString().trim(),
-    _row: i + 2
-  })).filter(f => f.funcionario);
+  var linhas = await lerAba('Faltas');
+  faltas = linhas.map(function(r, i) {
+    return {
+      funcionario: (r[0]||'').toString().trim(),
+      data: (r[1]||'').toString().trim(),
+      comAtestado: r[2] === '1',
+      observacao: (r[3]||'').toString().trim(),
+      _row: i + 2
+    };
+  }).filter(function(f) { return f.funcionario; });
 }
 
 async function carregarAdvertencias() {
-  const linhas = await lerAba('Advertencias');
-  advertencias = linhas.map((r, i) => ({
-    funcionario: (r[0]||'').toString().trim(),
-    data: (r[1]||'').toString().trim(),
-    motivo: (r[2]||'').toString().trim(),
-    _row: i + 2
-  })).filter(a => a.funcionario);
+  var linhas = await lerAba('Advertencias');
+  advertencias = linhas.map(function(r, i) {
+    return {
+      funcionario: (r[0]||'').toString().trim(),
+      data: (r[1]||'').toString().trim(),
+      motivo: (r[2]||'').toString().trim(),
+      _row: i + 2
+    };
+  }).filter(function(a) { return a.funcionario; });
 }
 
 async function carregarFeriados() {
-  const linhas = await lerAba('Feriados');
-  feriados = linhas.map((r, i) => ({
-    funcionario: (r[0]||'').toString().trim(),
-    data: (r[1]||'').toString().trim(),
-    folgaVinculada: parseInt(r[2]) || 0,
-    status: (r[3]||'pendente').toString().trim().toLowerCase(),
-    _row: i + 2
-  })).filter(f => f.funcionario);
+  var linhas = await lerAba('Feriados');
+  feriados = linhas.map(function(r, i) {
+    return {
+      funcionario: (r[0]||'').toString().trim(),
+      data: (r[1]||'').toString().trim(),
+      folgaVinculada: parseInt(r[2]) || 0,
+      status: (r[3]||'pendente').toString().trim().toLowerCase(),
+      _row: i + 2
+    };
+  }).filter(function(f) { return f.funcionario; });
 }
 
 async function carregarFolgas() {
-  const linhas = await lerAba('Folgas');
-  folgas = linhas.map((r, i) => ({
-    funcionario: (r[0]||'').toString().trim(),
-    data: (r[1]||'').toString().trim(),
-    origem: (r[2]||'').toString().trim().toLowerCase(),
-    feriadoVinculado: parseInt(r[3]) || 0,
-    _row: i + 2
-  })).filter(f => f.funcionario);
+  var linhas = await lerAba('Folgas');
+  folgas = linhas.map(function(r, i) {
+    return {
+      funcionario: (r[0]||'').toString().trim(),
+      data: (r[1]||'').toString().trim(),
+      origem: (r[2]||'').toString().trim().toLowerCase(),
+      feriadoVinculado: parseInt(r[3]) || 0,
+      _row: i + 2
+    };
+  }).filter(function(f) { return f.funcionario; });
 }
 
 async function carregarFerias() {
-  const linhas = await lerAba('Ferias');
-  ferias = linhas.map((r, i) => ({
-    funcionario: (r[0]||'').toString().trim(),
-    inicio: (r[1]||'').toString().trim(),
-    dias: parseInt(r[2]) || 0,
-    fim: (r[3]||'').toString().trim(),
-    retorno: (r[4]||'').toString().trim(),
-    status: (r[5]||'').toString().trim().toLowerCase() || 'agendada',
-    _row: i + 2
-  })).filter(f => f.funcionario);
+  var linhas = await lerAba('Ferias');
+  ferias = linhas.map(function(r, i) {
+    return {
+      funcionario: (r[0]||'').toString().trim(),
+      inicio: (r[1]||'').toString().trim(),
+      dias: parseInt(r[2]) || 0,
+      fim: (r[3]||'').toString().trim(),
+      retorno: (r[4]||'').toString().trim(),
+      status: (r[5]||'').toString().trim().toLowerCase() || 'agendada',
+      _row: i + 2
+    };
+  }).filter(function(f) { return f.funcionario; });
 }
 
 async function recarregarTudo() {
@@ -852,6 +1046,7 @@ async function recarregarTudo() {
       carregarCadastro(), carregarControle(), carregarFaltas(),
       carregarAdvertencias(), carregarFeriados(), carregarFolgas(), carregarFerias()
     ]);
+    renderChips();
     renderBanco(); renderFuncs(); renderInativos();
   } catch(e) { toast('Erro: ' + e.message, 'err'); }
   finally { document.getElementById('load-banco').classList.remove('show'); }
@@ -861,105 +1056,76 @@ async function recarregarTudo() {
    DETECTOR DE DUPLICADOS
    ============================================================ */
 function detectarDuplicados(nomeFunc) {
-  const nomeL = nomeFunc.toLowerCase();
-  const avisos = [];
+  var nomeL = nomeFunc.toLowerCase();
+  var avisos = [];
 
-  // Faltas — mesma data
-  const faltasFunc = faltas.filter(f => f.funcionario.toLowerCase() === nomeL);
-  const faltasPorData = {};
-  faltasFunc.forEach(f => {
-    if (!faltasPorData[f.data]) faltasPorData[f.data] = 0;
-    faltasPorData[f.data]++;
-  });
-  Object.entries(faltasPorData).forEach(([data, count]) => {
-    if (count > 1) avisos.push(`${count}× falta em ${data}`);
-  });
+  function checar(arr, label, campoData) {
+    var filt = arr.filter(function(f) { return f.funcionario.toLowerCase() === nomeL; });
+    var porData = {};
+    filt.forEach(function(f) {
+      var d = f[campoData] || '';
+      if (!d) return;
+      if (!porData[d]) porData[d] = 0;
+      porData[d]++;
+    });
+    Object.keys(porData).forEach(function(data) {
+      var count = porData[data];
+      if (count > 1) avisos.push(count + '× ' + label + ' em ' + data);
+    });
+  }
 
-  // Advertências — mesma data
-  const advFunc = advertencias.filter(a => a.funcionario.toLowerCase() === nomeL);
-  const advPorData = {};
-  advFunc.forEach(a => {
-    if (!advPorData[a.data]) advPorData[a.data] = 0;
-    advPorData[a.data]++;
-  });
-  Object.entries(advPorData).forEach(([data, count]) => {
-    if (count > 1) avisos.push(`${count}× advertência em ${data}`);
-  });
+  checar(faltas, 'falta', 'data');
+  checar(advertencias, 'advertência', 'data');
+  checar(feriados, 'feriado', 'data');
+  checar(folgas, 'folga', 'data');
 
-  // Feriados — mesma data
-  const ferFunc = feriados.filter(f => f.funcionario.toLowerCase() === nomeL);
-  const ferPorData = {};
-  ferFunc.forEach(f => {
-    if (!ferPorData[f.data]) ferPorData[f.data] = 0;
-    ferPorData[f.data]++;
-  });
-  Object.entries(ferPorData).forEach(([data, count]) => {
-    if (count > 1) avisos.push(`${count}× feriado em ${data}`);
-  });
-
-  // Folgas — mesma data
-  const folgFunc = folgas.filter(f => f.funcionario.toLowerCase() === nomeL);
-  const folgPorData = {};
-  folgFunc.forEach(f => {
-    if (!folgPorData[f.data]) folgPorData[f.data] = 0;
-    folgPorData[f.data]++;
-  });
-  Object.entries(folgPorData).forEach(([data, count]) => {
-    if (count > 1) avisos.push(`${count}× folga em ${data}`);
-  });
-
-  // Controle — 2+ lançamentos no mesmo mês COM BH
-  const ctrlFunc = controle.filter(c => c.funcionario.toLowerCase() === nomeL);
-  const ctrlPorMesBH = {};
-  const ctrlPorMesHE = {};
-  ctrlFunc.forEach(c => {
-    const temBH = c.saldoBancoRaw !== '' && c.saldoBanco !== 0;
-    const temHE = c.horaExtraRaw !== '' && c.horaExtra !== 0;
-    if (temBH) {
-      if (!ctrlPorMesBH[c.mesAno]) ctrlPorMesBH[c.mesAno] = 0;
-      ctrlPorMesBH[c.mesAno]++;
-    }
-    if (temHE) {
-      if (!ctrlPorMesHE[c.mesAno]) ctrlPorMesHE[c.mesAno] = 0;
-      ctrlPorMesHE[c.mesAno]++;
+  var ctrlFunc = controle.filter(function(c) { return c.funcionario.toLowerCase() === nomeL; });
+  var ctrlPorMes = {};
+  ctrlFunc.forEach(function(c) {
+    var temBH = c.saldoBancoRaw !== '' && c.saldoBanco !== 0;
+    var temHE = c.horaExtraRaw !== '' && c.horaExtra !== 0;
+    var isPagamento = c.observacao.indexOf('HE paga') !== -1;
+    if ((temBH || temHE) && !isPagamento) {
+      if (!ctrlPorMes[c.mesAno]) ctrlPorMes[c.mesAno] = { bh: 0, he: 0 };
+      if (temBH) ctrlPorMes[c.mesAno].bh++;
+      if (temHE) ctrlPorMes[c.mesAno].he++;
     }
   });
-  Object.entries(ctrlPorMesBH).forEach(([mesAno, count]) => {
-    if (count > 1) avisos.push(`${count}× BH lançado em ${mesAno}`);
-  });
-  Object.entries(ctrlPorMesHE).forEach(([mesAno, count]) => {
-    if (count > 1) avisos.push(`${count}× HE lançada em ${mesAno}`);
+  Object.keys(ctrlPorMes).forEach(function(mesAno) {
+    var o = ctrlPorMes[mesAno];
+    if (o.bh > 1) avisos.push(o.bh + '× BH lançado em ' + mesAno);
+    if (o.he > 1) avisos.push(o.he + '× HE lançada em ' + mesAno);
   });
 
   return avisos;
 }
 
 /* ============================================================
-   CONSOLIDAR (para o card)
+   CONSOLIDAR
    ============================================================ */
 function consolidar(nome) {
-  const nomeL = nome.toLowerCase();
-  const ctrl = controle.filter(c => c.funcionario.toLowerCase() === nomeL);
-  const falt = faltas.filter(f => f.funcionario.toLowerCase() === nomeL);
-  const adv  = advertencias.filter(a => a.funcionario.toLowerCase() === nomeL);
-  const fer  = feriados.filter(f => f.funcionario.toLowerCase() === nomeL);
-  const folg = folgas.filter(f => f.funcionario.toLowerCase() === nomeL);
-  const fer2 = ferias.filter(f => f.funcionario.toLowerCase() === nomeL);
+  var nomeL = nome.toLowerCase();
+  var ctrl = controle.filter(function(c) { return c.funcionario.toLowerCase() === nomeL; });
+  var falt = faltas.filter(function(f) { return f.funcionario.toLowerCase() === nomeL; });
+  var adv  = advertencias.filter(function(a) { return a.funcionario.toLowerCase() === nomeL; });
+  var fer  = feriados.filter(function(f) { return f.funcionario.toLowerCase() === nomeL; });
+  var folg = folgas.filter(function(f) { return f.funcionario.toLowerCase() === nomeL; });
+  var fer2 = ferias.filter(function(f) { return f.funcionario.toLowerCase() === nomeL; });
 
-  let totalBH = ctrl.reduce((s,c) => s + c.saldoBanco, 0);
-  const folgasBanco = folg.filter(f => f.origem === 'banco');
+  var totalBH = ctrl.reduce(function(s,c) { return s + c.saldoBanco; }, 0);
+  var folgasBanco = folg.filter(function(f) { return f.origem === 'banco'; });
   totalBH -= folgasBanco.length * 8;
 
-  const totalHE = ctrl.reduce((s,c) => s + c.horaExtra, 0);
-  const feriadosPendentes = fer.filter(f => f.status === 'pendente').length;
+  var totalHE = ctrl.reduce(function(s,c) { return s + c.horaExtra; }, 0);
+  var feriadosPendentes = fer.filter(function(f) { return f.status === 'pendente'; }).length;
 
   return {
-    ctrl, falt, adv, feriados: fer, folg, fer2,
-    totalBH, totalHE,
-    faltasJust: falt.filter(f => f.comAtestado).length,
-    faltasInjust: falt.filter(f => !f.comAtestado).length,
+    ctrl: ctrl, falt: falt, adv: adv, feriados: fer, folg: folg, fer2: fer2,
+    totalBH: totalBH, totalHE: totalHE,
+    faltasJust: falt.filter(function(f) { return f.comAtestado; }).length,
+    faltasInjust: falt.filter(function(f) { return !f.comAtestado; }).length,
     advertenciasCount: adv.length,
-    feriadosPendentes,
+    feriadosPendentes: feriadosPendentes,
     folgasBancoCount: folgasBanco.length
   };
 }
@@ -971,263 +1137,225 @@ function calcularStatusFerias(f, dados) {
   if (!f.data_admissao) {
     return { tipo: 'neutral', icon: 'ℹ️', msg: 'Data de admissão não cadastrada' };
   }
-
-  const nomeL = f.nome.toLowerCase();
-  const feriasPessoa = dados.fer2.filter(x => x.funcionario.toLowerCase() === nomeL);
-  const feriasValidas = feriasPessoa.filter(x => x.status === 'agendada' || x.status === 'gozada');
-
-  const ultima = feriasValidas
-    .slice()
-    .sort((a,b) => dataToNum(b.retorno) - dataToNum(a.retorno))[0];
+  var nomeL = f.nome.toLowerCase();
+  var feriasPessoa = dados.fer2.filter(function(x) { return x.funcionario.toLowerCase() === nomeL; });
+  var feriasValidas = feriasPessoa.filter(function(x) { return x.status === 'agendada' || x.status === 'gozada'; });
+  var ultima = feriasValidas.slice().sort(function(a,b) { return dataToNum(b.retorno) - dataToNum(a.retorno); })[0];
 
   if (!ultima) {
-    const admissao = f.data_admissao;
-    const diasAdmissao = diffDias(admissao);
-    const diasParaUmAno = 365 - diasAdmissao;
-
+    var admissao = f.data_admissao;
+    var diasAdmissao = diffDias(admissao);
+    var diasParaUmAno = 365 - diasAdmissao;
     if (diasAdmissao < 365) {
-      return { tipo: 'neutral', icon: '📅', msg: `Faltam <b>${diasParaUmAno} dias</b> para completar 1 ano` };
+      return { tipo: 'neutral', icon: '📅', msg: 'Faltam <b>' + diasParaUmAno + ' dias</b> para completar 1 ano' };
     }
-
-    const limite = addMeses(admissao, 20);
-    const diasParaLimite = diffDias(limite) * -1;
-
-    if (diasParaLimite > 90) {
-      return { tipo: 'ok', icon: '✅', msg: `Direito a férias desde ${addMeses(admissao, 12)} · Agendar até <b>${limite}</b>` };
-    } else if (diasParaLimite > 0) {
-      return { tipo: 'warning', icon: '⚠️', msg: `Atenção: agendar férias até <b>${limite}</b> (${diasParaLimite} dias)` };
-    } else {
-      const diasAtraso = Math.abs(diasParaLimite);
-      return { tipo: 'danger', icon: '🔴', msg: `ATRASO de <b>${diasAtraso} dias</b> — agende urgentemente` };
-    }
+    var limite = addMeses(admissao, 20);
+    var diasParaLimite = diffDias(limite) * -1;
+    if (diasParaLimite > 90) return { tipo: 'ok', icon: '✅', msg: 'Direito a férias desde ' + addMeses(admissao, 12) + ' · Agendar até <b>' + limite + '</b>' };
+    if (diasParaLimite > 0) return { tipo: 'warning', icon: '⚠️', msg: 'Atenção: agendar férias até <b>' + limite + '</b> (' + diasParaLimite + ' dias)' };
+    return { tipo: 'danger', icon: '🔴', msg: 'ATRASO de <b>' + Math.abs(diasParaLimite) + ' dias</b> — agende urgentemente' };
   }
 
-  const ultimoRetorno = ultima.retorno;
-  const limite = addMeses(ultimoRetorno, 10);
-  const diasParaLimite = diffDias(limite) * -1;
-  const diasDesdeRetorno = diffDias(ultimoRetorno);
+  var ultimoRetorno = ultima.retorno;
+  var limite2 = addMeses(ultimoRetorno, 10);
+  var diasParaLimite2 = diffDias(limite2) * -1;
+  var diasDesdeRetorno = diffDias(ultimoRetorno);
+  if (diasDesdeRetorno < 30) return { tipo: 'ok', icon: '✅', msg: 'Férias recentes (retornou em ' + ultimoRetorno + ')' };
+  if (diasParaLimite2 > 60) return { tipo: 'ok', icon: '📅', msg: 'Agendar próxima até <b>' + limite2 + '</b>' };
+  if (diasParaLimite2 > 0) return { tipo: 'warning', icon: '⚠️', msg: 'Agendar até <b>' + limite2 + '</b> (' + diasParaLimite2 + ' dias)' };
+  return { tipo: 'danger', icon: '🔴', msg: 'ATRASO de <b>' + Math.abs(diasParaLimite2) + ' dias</b> — agende urgentemente' };
+}
 
-  if (diasDesdeRetorno < 30) {
-    return { tipo: 'ok', icon: '✅', msg: `Férias recentes (retornou em ${ultimoRetorno})` };
-  }
+/* ============================================================
+   CHIPS DE FILTRO
+   ============================================================ */
+function renderChips() {
+  var wrap = document.getElementById('chips-wrap');
+  var html = '<span class="chips-label">Filtrar por pessoa:</span>';
+  html += '<button class="chip all ' + (filtroIdAtivo === '' ? 'active' : '') + '" onclick="filtrarPor(\'\')">👥 Todos</button>';
+  funcionarios.forEach(function(f) {
+    var ativo = filtroIdAtivo === f.id ? 'active' : '';
+    var label = primeiroEUltimoNome(f.nome);
+    html += '<button class="chip ' + ativo + '" onclick="filtrarPor(\'' + f.id + '\')">' + escapeHtml(label) + '</button>';
+  });
+  wrap.innerHTML = html;
+}
 
-  if (diasParaLimite > 60) {
-    return { tipo: 'ok', icon: '📅', msg: `Agendar próxima até <b>${limite}</b>` };
-  } else if (diasParaLimite > 0) {
-    return { tipo: 'warning', icon: '⚠️', msg: `Agendar até <b>${limite}</b> (${diasParaLimite} dias)` };
-  } else {
-    const diasAtraso = Math.abs(diasParaLimite);
-    return { tipo: 'danger', icon: '🔴', msg: `ATRASO de <b>${diasAtraso} dias</b> — agende urgentemente` };
-  }
+function filtrarPor(id) {
+  filtroIdAtivo = id;
+  renderChips();
+  renderBanco();
 }
 
 /* ============================================================
    RENDER BANCO
    ============================================================ */
 function renderBanco() {
-  const c = document.getElementById('lista-funcionarios');
-  let lista = funcionarios;
-
-  if (filtroNome) {
-    lista = lista.filter(f => f.nome.toLowerCase().includes(filtroNome));
+  var c = document.getElementById('lista-funcionarios');
+  var lista = funcionarios;
+  if (filtroIdAtivo) {
+    lista = lista.filter(function(f) { return f.id === filtroIdAtivo; });
   }
 
   if (!lista.length) {
-    c.innerHTML = `<div class="empty">
-      <span class="empty-icon">📭</span>
-      ${filtroNome ? 'Nenhum funcionário encontrado com esse nome.' : 'Nenhum funcionário ativo. Vá em <b>Gerenciar Pessoas</b> e adicione.'}
-    </div>`;
+    c.innerHTML = '<div class="empty" style="grid-column:1/-1;">' +
+      '<span class="empty-icon">📭</span>' +
+      'Nenhum funcionário para exibir.' +
+    '</div>';
     return;
   }
 
-  c.innerHTML = lista.map(f => {
-    const d = consolidar(f.nome);
-    const sFerias = calcularStatusFerias(f, d);
-    const duplicados = detectarDuplicados(f.nome);
+  var html = '';
+  lista.forEach(function(f) {
+    var d = consolidar(f.nome);
+    var sFerias = calcularStatusFerias(f, d);
+    var duplicados = detectarDuplicados(f.nome);
+    var bhClass = d.totalBH < 0 ? 'neg' : '';
+    var ferClass = d.feriadosPendentes > 0 ? '' : 'ok';
+    var cardClass = duplicados.length > 0 ? 'tem-dup' : '';
 
-    const bhClass = d.totalBH < 0 ? 'neg' : '';
-    const ferClass = d.feriadosPendentes > 0 ? '' : 'ok';
-    const cardClass = duplicados.length > 0 ? 'tem-dup' : '';
-
-    let dupHtml = '';
+    var dupHtml = '';
     if (duplicados.length > 0) {
-      dupHtml = `
-        <div class="dup-alert">
-          <h4>⚠️ ATENÇÃO: DADOS DUPLICADOS ENCONTRADOS</h4>
-          <ul>
-            ${duplicados.map(x => `<li>${escapeHtml(x)}</li>`).join('')}
-          </ul>
-          <p style="font-size:11px; color:#7f1d1d; margin-top:8px; font-style:italic">
-            Abra o modal correspondente para remover as linhas duplicadas.
-          </p>
-        </div>
-      `;
+      var lis = duplicados.map(function(x) { return '<li>' + escapeHtml(x) + '</li>'; }).join('');
+      dupHtml = '<div class="dup-alert">' +
+        '<h4>⚠️ ATENÇÃO: DADOS DUPLICADOS</h4>' +
+        '<ul>' + lis + '</ul>' +
+        '<p style="font-size:11px; color:#7f1d1d; margin-top:8px; font-style:italic">' +
+          'Abra o modal correspondente e remova as linhas duplicadas.' +
+        '</p>' +
+      '</div>';
     }
 
-    return `
-      <div class="emp-card ${cardClass}">
-        ${dupHtml}
+    html += '<div class="emp-card ' + cardClass + '">' +
+      dupHtml +
+      '<div class="emp-header">' +
+        '<div class="emp-info">' +
+          '<div class="emp-nome">' + escapeHtml(f.nome) + '</div>' +
+          '<div class="emp-meta">' +
+            '<span>📅 Admissão: ' + (f.data_admissao || '—') + '</span>' +
+            '<span>📊 ' + d.ctrl.length + ' lançamento(s)</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="emp-badges">' +
+          '<button class="badge bh clickable ' + bhClass + '" onclick="abrirRelBanco(\'' + f.id + '\')" title="Ver histórico completo">' +
+            '<div><small>Banco Horas</small><strong>' + fmtHoras(d.totalBH) + '</strong></div>' +
+          '</button>' +
+          '<button class="badge he clickable" onclick="abrirRelHE(\'' + f.id + '\')" title="Ver histórico completo">' +
+            '<div><small>Horas Extras</small><strong>' + fmtHoras(d.totalHE) + '</strong></div>' +
+          '</button>' +
+          '<button class="badge fer clickable ' + ferClass + '" onclick="abrirModalFeriadosPendentes(\'' + f.id + '\')" title="Ver feriados pendentes">' +
+            '<div><small>Feriados Pend.</small><strong>' + d.feriadosPendentes + '</strong></div>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
 
-        <div class="emp-header">
-          <div class="emp-info">
-            <div class="emp-nome">${escapeHtml(f.nome)}</div>
-            <div class="emp-meta">
-              <span>📅 Admissão: ${f.data_admissao || '—'}</span>
-              <span>📊 ${d.ctrl.length} lançamento(s)</span>
-            </div>
-          </div>
-          <div class="emp-badges">
-            <div class="badge bh ${bhClass}">
-              <div><small>Banco Horas</small><strong>${fmtHoras(d.totalBH)}</strong></div>
-            </div>
-            <div class="badge he">
-              <div><small>Horas Extras</small><strong>${fmtHoras(d.totalHE)}</strong></div>
-            </div>
-            <div class="badge fer ${ferClass}">
-              <div><small>Feriados Pend.</small><strong>${d.feriadosPendentes}</strong></div>
-            </div>
-          </div>
-        </div>
+      '<div class="ferias-status ' + sFerias.tipo + '">' +
+        '<span class="icon">' + sFerias.icon + '</span>' +
+        '<span class="text">' + sFerias.msg + '</span>' +
+      '</div>' +
 
-        <div class="ferias-status ${sFerias.tipo}">
-          <span class="icon">${sFerias.icon}</span>
-          <span class="text">${sFerias.msg}</span>
-        </div>
+      '<div class="stats-row">' +
+        '<div class="stat">' +
+          '<div class="stat-label">Faltas Just.</div>' +
+          '<div class="stat-value ' + (d.faltasJust === 0 ? 'zero' : '') + '">' + d.faltasJust + '</div>' +
+        '</div>' +
+        '<div class="stat">' +
+          '<div class="stat-label">Faltas Injust.</div>' +
+          '<div class="stat-value ' + (d.faltasInjust === 0 ? 'zero' : 'neg') + '">' + d.faltasInjust + '</div>' +
+        '</div>' +
+        '<div class="stat">' +
+          '<div class="stat-label">Advertências</div>' +
+          '<div class="stat-value ' + (d.advertenciasCount === 0 ? 'zero' : 'neg') + '">' + d.advertenciasCount + '</div>' +
+        '</div>' +
+        '<div class="stat">' +
+          '<div class="stat-label">Folgas Banco</div>' +
+          '<div class="stat-value ' + (d.folgasBancoCount === 0 ? 'zero' : '') + '">' + d.folgasBancoCount + '</div>' +
+        '</div>' +
+      '</div>' +
 
-        <div class="stats-row">
-          <div class="stat">
-            <div class="stat-label">Faltas Just.</div>
-            <div class="stat-value ${d.faltasJust === 0 ? 'zero' : ''}">${d.faltasJust}</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Faltas Injust.</div>
-            <div class="stat-value ${d.faltasInjust === 0 ? 'zero' : 'neg'}">${d.faltasInjust}</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Advertências</div>
-            <div class="stat-value ${d.advertenciasCount === 0 ? 'zero' : 'neg'}">${d.advertenciasCount}</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">Folgas Banco</div>
-            <div class="stat-value ${d.folgasBancoCount === 0 ? 'zero' : ''}">${d.folgasBancoCount}</div>
-          </div>
-        </div>
-
-        <div class="actions-grid">
-          <button class="btn-tool" onclick="abrirModalFaltas('${f.id}')">📋 Faltas</button>
-          <button class="btn-tool" onclick="abrirModalFolgas('${f.id}')">📆 Folgas</button>
-          <button class="btn-tool" onclick="abrirModalFeriados('${f.id}')">🏖️ Feriados Trab.</button>
-          <button class="btn-tool primary" onclick="abrirModalBancoHE('${f.id}')">📊 Banco / HE</button>
-          <button class="btn-tool" onclick="abrirModalAdvertencias('${f.id}')">⚖️ Advertências</button>
-          <button class="btn-tool" onclick="abrirModalFerias('${f.id}')">🌴 Férias</button>
-          <button class="btn-tool" onclick="abrirModalRelatorio('${f.id}')">📄 Relatório</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function filtrarFuncionarios() {
-  filtroNome = document.getElementById('filtro-nome').value.trim().toLowerCase();
-  renderBanco();
+      '<div class="actions-grid">' +
+        '<button class="btn-tool" onclick="abrirModalFaltas(\'' + f.id + '\')">📋 Faltas</button>' +
+        '<button class="btn-tool" onclick="abrirModalFolgas(\'' + f.id + '\')">📆 Folgas</button>' +
+        '<button class="btn-tool" onclick="abrirModalFeriados(\'' + f.id + '\')">🏖️ Feriados Trab.</button>' +
+        '<button class="btn-tool primary" onclick="abrirModalBancoHE(\'' + f.id + '\')">📊 Banco / HE</button>' +
+        '<button class="btn-tool" onclick="abrirModalAdvertencias(\'' + f.id + '\')">⚖️ Advertências</button>' +
+        '<button class="btn-tool" onclick="abrirModalFerias(\'' + f.id + '\')">🌴 Férias</button>' +
+        '<button class="btn-tool" onclick="abrirModalRelatorio(\'' + f.id + '\')">📄 Relatório</button>' +
+      '</div>' +
+    '</div>';
+  });
+  c.innerHTML = html;
 }
 
 /* ============================================================
    FUNCIONÁRIOS / INATIVOS
    ============================================================ */
 function renderFuncs() {
-  const c = document.getElementById('tabela-funcs');
-  const ativos = cadastro
-    .filter(x => x.status === 'ativo')
-    .sort((a,b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-
+  var c = document.getElementById('tabela-funcs');
+  var ativos = cadastro.filter(function(x) { return x.status === 'ativo'; })
+    .sort(function(a,b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
   if (!ativos.length) {
     c.innerHTML = '<div class="empty"><span class="empty-icon">📭</span>Nenhuma pessoa ativa.</div>';
     return;
   }
-
-  c.innerHTML = `
-    <table>
-      <thead><tr><th>Nome</th><th>ID</th><th>Tipo</th><th>Admissão</th><th style="width:180px">Ações</th></tr></thead>
-      <tbody>
-        ${ativos.map(f => `
-          <tr>
-            <td><b>${escapeHtml(f.nome)}</b></td>
-            <td><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:11px">${f.id}</code></td>
-            <td>${f.tipo === 'motoqueiro' ? '🏍️ Motoqueiro' : '👤 Funcionário'}</td>
-            <td>${f.data_admissao || '—'}</td>
-            <td>
-              <button class="btn-sm" onclick="editarFunc('${f.id}')">✏️ Editar</button>
-              <button class="btn-sm danger" onclick="inativarFunc('${f.id}')">Inativar</button>
-            </td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>`;
+  var linhas = ativos.map(function(f) {
+    return '<tr>' +
+      '<td><b>' + escapeHtml(f.nome) + '</b></td>' +
+      '<td><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:11px">' + f.id + '</code></td>' +
+      '<td>' + (f.tipo === 'motoqueiro' ? '🏍️ Motoqueiro' : '👤 Funcionário') + '</td>' +
+      '<td>' + (f.data_admissao || '—') + '</td>' +
+      '<td>' +
+        '<button class="btn-sm" onclick="editarFunc(\'' + f.id + '\')">✏️ Editar</button>' +
+        '<button class="btn-sm danger" onclick="inativarFunc(\'' + f.id + '\')">Inativar</button>' +
+      '</td>' +
+    '</tr>';
+  }).join('');
+  c.innerHTML = '<table><thead><tr><th>Nome</th><th>ID</th><th>Tipo</th><th>Admissão</th><th style="width:180px">Ações</th></tr></thead><tbody>' + linhas + '</tbody></table>';
 }
 
 function renderInativos() {
-  const c = document.getElementById('tabela-inativos');
-  const inat = cadastro
-    .filter(x => x.status === 'inativo')
-    .sort((a,b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-
+  var c = document.getElementById('tabela-inativos');
+  var inat = cadastro.filter(function(x) { return x.status === 'inativo'; })
+    .sort(function(a,b) { return a.nome.localeCompare(b.nome, 'pt-BR'); });
   if (!inat.length) {
     c.innerHTML = '<div class="empty"><span class="empty-icon">✅</span>Nenhum desligado.</div>';
     return;
   }
-
-  c.innerHTML = `
-    <table>
-      <thead><tr><th>Nome</th><th>ID</th><th>Tipo</th><th>Desligamento</th><th style="width:220px">Ações</th></tr></thead>
-      <tbody>
-        ${inat.map(f => `
-          <tr>
-            <td><b>${escapeHtml(f.nome)}</b></td>
-            <td><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:11px">${f.id}</code></td>
-            <td>${f.tipo === 'motoqueiro' ? '🏍️ Motoqueiro' : '👤 Funcionário'}</td>
-            <td>${f.data_desligamento || '—'}</td>
-            <td>
-              <button class="btn-sm primary" onclick="reativarFunc('${f.id}')">Reativar</button>
-            </td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>`;
+  var linhas = inat.map(function(f) {
+    return '<tr>' +
+      '<td><b>' + escapeHtml(f.nome) + '</b></td>' +
+      '<td><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:11px">' + f.id + '</code></td>' +
+      '<td>' + (f.tipo === 'motoqueiro' ? '🏍️ Motoqueiro' : '👤 Funcionário') + '</td>' +
+      '<td>' + (f.data_desligamento || '—') + '</td>' +
+      '<td><button class="btn-sm primary" onclick="reativarFunc(\'' + f.id + '\')">Reativar</button></td>' +
+    '</tr>';
+  }).join('');
+  c.innerHTML = '<table><thead><tr><th>Nome</th><th>ID</th><th>Tipo</th><th>Desligamento</th><th style="width:220px">Ações</th></tr></thead><tbody>' + linhas + '</tbody></table>';
 }
 
 /* ============================================================
    TABS
    ============================================================ */
-document.querySelectorAll('.tab').forEach(t => {
-  t.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    document.querySelectorAll('.pane').forEach(x => x.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(function(t) {
+  t.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(function(x) { x.classList.remove('active'); });
+    document.querySelectorAll('.pane').forEach(function(x) { x.classList.remove('active'); });
     t.classList.add('active');
     document.getElementById('pane-' + t.dataset.pane).classList.add('active');
     if (t.dataset.pane === 'funcs') renderFuncs();
     if (t.dataset.pane === 'inativos') renderInativos();
+    if (t.dataset.pane === 'contab') initContab();
   });
 });
 
 /* ============================================================
    MODAL — helpers
    ============================================================ */
-function abrirModal(titulo, sub, opts = {}) {
+function abrirModal(titulo, sub, opts) {
+  opts = opts || {};
   document.getElementById('modal-title').textContent = titulo;
   document.getElementById('modal-sub').textContent = sub || '';
-
-  const box = document.getElementById('modal-box');
-  box.classList.toggle('wide', opts.wide === true);
-
-  const saveBtn = document.getElementById('modal-save-btn');
-  if (opts.showSave) {
-    saveBtn.style.display = 'inline-flex';
-    saveBtn.textContent = opts.saveLabel || '💾 Salvar';
-  } else {
-    saveBtn.style.display = 'none';
-  }
-
+  document.getElementById('modal-box').classList.toggle('wide', opts.wide === true);
   document.getElementById('modal-filter-wrap').innerHTML = opts.filterBar || '';
   document.getElementById('modal-body').innerHTML = opts.body || '';
   document.getElementById('modal').classList.add('open');
@@ -1236,93 +1364,106 @@ function abrirModal(titulo, sub, opts = {}) {
 
 function fecharModal() {
   document.getElementById('modal').classList.remove('open');
-  modal = {
-    tipo: null, empId: null, empNome: '', mes: '', ano: '',
-    originais: [], atuais: [],
-    ctrlOriginais: [], ctrlAtuais: [],
-    relFiltro: 'mes', relInicio: '', relFim: ''
+  modal = { tipo: null, empId: null, empNome: '', mes: '', ano: '' };
+}
+
+/* ============================================================
+   MINI MODAL
+   ============================================================ */
+function abrirMiniModal(titulo, camposHtml, onSalvar) {
+  var root = document.getElementById('mini-modal-root');
+  root.innerHTML = '<div class="mini-modal" id="mini-modal-el" onclick="if(event.target===this) fecharMiniModal()">' +
+    '<div class="mini-modal-box">' +
+      '<h4>' + titulo + '</h4>' +
+      '<div class="fields">' + camposHtml + '</div>' +
+      '<div class="actions">' +
+        '<button class="btn-sm" onclick="fecharMiniModal()">Cancelar</button>' +
+        '<button class="btn-sm primary" id="mini-modal-save">💾 Salvar</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+  document.getElementById('mini-modal-save').onclick = async function() {
+    var btn = document.getElementById('mini-modal-save');
+    btn.disabled = true; btn.textContent = 'Salvando...';
+    try { await onSalvar(); } finally {
+      btn.disabled = false; btn.textContent = '💾 Salvar';
+    }
   };
+}
+
+function fecharMiniModal() {
+  document.getElementById('mini-modal-root').innerHTML = '';
 }
 
 /* ============================================================
    MODAL — FALTAS
    ============================================================ */
-async function abrirModalFaltas(empId) {
-  const emp = cadastro.find(c => c.id === empId);
+function abrirModalFaltas(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
   if (!emp) return;
-
-  const padrao = mesPadrao();
+  var padrao = mesPadrao();
   modal.tipo = 'faltas';
   modal.empId = empId;
   modal.empNome = emp.nome;
   modal.mes = padrao.mes;
   modal.ano = padrao.ano;
 
-  const filterBar = `
-    <div class="modal-filter-bar">
-      <label>Mês/Ano:</label>
-      <select id="modal-mes" onchange="mudarMesFaltas()">${getMesesOptions(modal.mes)}</select>
-      <select id="modal-ano" onchange="mudarMesFaltas()">${getAnosOptions(modal.ano)}</select>
-    </div>
-  `;
+  var filterBar = '<div class="modal-filter-bar">' +
+    '<label>Mês/Ano:</label>' +
+    '<select id="modal-mes" onchange="mudarMesFaltas()">' + getMesesOptions(modal.mes) + '</select>' +
+    '<select id="modal-ano" onchange="mudarMesFaltas()">' + getAnosOptions(modal.ano) + '</select>' +
+  '</div>';
 
-  abrirModal('📋 Faltas — ' + emp.nome, 'Gerencie as faltas do mês', {
-    showSave: true,
-    saveLabel: '💾 Salvar Faltas',
-    filterBar,
-    body: '<div class="loading show"><span class="spinner"></span> Carregando...</div>'
-  });
-
-  await carregarFaltasModal();
-}
-
-async function carregarFaltasModal() {
-  await carregarFaltas();
-  const nomeL = modal.empNome.toLowerCase();
-  const mesAno = modal.mes + '/' + modal.ano;
-
-  modal.originais = faltas.filter(f =>
-    f.funcionario.toLowerCase() === nomeL && f.data.endsWith(mesAno)
-  );
-
-  modal.atuais = modal.originais.map(f => ({
-    data: f.data,
-    comAtestado: f.comAtestado,
-    observacao: f.observacao,
-    _row: f._row,
-    _original: true
-  }));
-
+  abrirModal('📋 Faltas — ' + emp.nome, 'Lançamentos existentes em cima, novo lançamento embaixo', { filterBar: filterBar });
   renderFaltasModal();
 }
 
 function renderFaltasModal() {
-  const lista = modal.atuais;
+  var nomeL = modal.empNome.toLowerCase();
+  var mesAno = modal.mes + '/' + modal.ano;
+  var lista = faltas.filter(function(f) { return f.funcionario.toLowerCase() === nomeL && f.data.slice(-7) === mesAno; })
+    .sort(function(a,b) { return dataToNum(b.data) - dataToNum(a.data); });
 
-  const html = `
-    <div class="section">
-      <div class="section-head">
-        <div class="section-title">📋 Faltas em ${modal.mes}/${modal.ano} <span class="count">${lista.length}</span></div>
-      </div>
-      <div>
-        ${lista.length === 0
-          ? '<div class="empty-row">Nenhuma falta lançada neste mês</div>'
-          : lista.map((f, i) => `
-            <div class="row-item falta">
-              <input type="text" value="${f.data}" placeholder="dd/mm/aaaa" oninput="modal.atuais[${i}].data = this.value">
-              <select onchange="modal.atuais[${i}].comAtestado = (this.value === '1')">
-                <option value="" ${!f.comAtestado ? 'selected' : ''}>❌ Não (sem atestado)</option>
-                <option value="1" ${f.comAtestado ? 'selected' : ''}>✅ Sim (com atestado)</option>
-              </select>
-              <input type="text" value="${escapeHtml(f.observacao || '')}" placeholder="Observação (opcional)" oninput="modal.atuais[${i}].observacao = this.value">
-              <button class="row-del" onclick="removerItemAtual(${i})">🗑</button>
-            </div>
-          `).join('')
-        }
-      </div>
-      <button class="add-btn" onclick="adicionarItemAtual()" style="margin-top:8px;">＋ Adicionar falta</button>
-    </div>
-  `;
+  var itens = '';
+  if (lista.length === 0) {
+    itens = '<div class="empty-row">Nenhuma falta lançada neste mês</div>';
+  } else {
+    itens = lista.map(function(f) {
+      var obs = f.observacao ? ' · ' + escapeHtml(f.observacao) : '';
+      return '<div class="existing-item">' +
+        '<div class="info">' +
+          '<span class="main">' + f.data + ' <small style="font-weight:400;color:#94a3b8;">(' + getDayOfWeek(f.data) + ')</small></span>' +
+          '<span class="sub">' + (f.comAtestado ? '✅ Com atestado' : '❌ Sem atestado') + obs + '</span>' +
+        '</div>' +
+        '<div class="acoes">' +
+          '<button class="edit" onclick="editarFalta(' + f._row + ')" title="Editar">✏️</button>' +
+          '<button class="del" onclick="excluirFalta(' + f._row + ', \'' + escapeHtml(f.data) + '\')" title="Excluir">🗑</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  var html = '<div class="section">' +
+    '<div class="section-head">' +
+      '<div class="section-title">📋 Faltas lançadas em ' + modal.mes + '/' + modal.ano + ' <span class="count">' + lista.length + '</span></div>' +
+    '</div>' +
+    '<div>' + itens + '</div>' +
+  '</div>' +
+
+  '<div class="new-form">' +
+    '<div class="new-title">➕ Novo lançamento</div>' +
+    '<div class="fields-grid falta">' +
+      '<input type="text" id="new-falta-data" placeholder="Data dd/mm/aaaa">' +
+      '<select id="new-falta-atestado">' +
+        '<option value="">❌ Não (sem atestado)</option>' +
+        '<option value="1">✅ Sim (com atestado)</option>' +
+      '</select>' +
+      '<input type="text" id="new-falta-obs" placeholder="Observação (opcional)">' +
+    '</div>' +
+    '<div class="actions">' +
+      '<button class="btn-sm success" onclick="adicionarFalta()">➕ Adicionar falta</button>' +
+    '</div>' +
+  '</div>';
 
   document.getElementById('modal-body').innerHTML = html;
 }
@@ -1330,240 +1471,324 @@ function renderFaltasModal() {
 function mudarMesFaltas() {
   modal.mes = document.getElementById('modal-mes').value;
   modal.ano = document.getElementById('modal-ano').value;
-  carregarFaltasModal();
+  renderFaltasModal();
+}
+
+async function adicionarFalta() {
+  var data = document.getElementById('new-falta-data').value.trim();
+  var comAtestado = document.getElementById('new-falta-atestado').value === '1';
+  var obs = document.getElementById('new-falta-obs').value.trim();
+  if (!data) return toast('Preencha a data', 'err');
+
+  var r = await api('addFalta', {
+    funcionario: modal.empNome, data: data, comAtestado: comAtestado, observacao: obs
+  });
+  if (r.ok) {
+    toast('✅ Falta adicionada', 'ok');
+    await carregarFaltas();
+    renderFaltasModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
+}
+
+async function editarFalta(rowIndex) {
+  var f = faltas.filter(function(x) { return x._row === rowIndex; })[0];
+  if (!f) return;
+
+  var campos = '<div><label>Data</label><input type="text" id="edit-falta-data" value="' + escapeHtml(f.data) + '"></div>' +
+    '<div><label>Atestado</label>' +
+      '<select id="edit-falta-atestado">' +
+        '<option value=""' + (!f.comAtestado ? ' selected' : '') + '>❌ Não (sem atestado)</option>' +
+        '<option value="1"' + (f.comAtestado ? ' selected' : '') + '>✅ Sim (com atestado)</option>' +
+      '</select>' +
+    '</div>' +
+    '<div><label>Observação</label><input type="text" id="edit-falta-obs" value="' + escapeHtml(f.observacao || '') + '"></div>';
+
+  abrirMiniModal('✏️ Editar Falta', campos, async function() {
+    var data = document.getElementById('edit-falta-data').value.trim();
+    var comAtestado = document.getElementById('edit-falta-atestado').value === '1';
+    var obs = document.getElementById('edit-falta-obs').value.trim();
+    if (!data) return toast('Preencha a data', 'err');
+
+    var del = await api('deleteFalta', { rowIndex: rowIndex });
+    if (!del.ok) return toast('❌ ' + del.error, 'err');
+    var add = await api('addFalta', {
+      funcionario: modal.empNome, data: data, comAtestado: comAtestado, observacao: obs
+    });
+    if (add.ok) {
+      toast('✅ Falta atualizada', 'ok');
+      fecharMiniModal();
+      await carregarFaltas();
+      renderFaltasModal();
+      renderBanco();
+    } else toast('❌ ' + add.error, 'err');
+  });
+}
+
+async function excluirFalta(rowIndex, dataLabel) {
+  if (!confirm('Excluir a falta de ' + dataLabel + '?')) return;
+  var r = await api('deleteFalta', { rowIndex: rowIndex });
+  if (r.ok) {
+    toast('🗑 Excluída', 'ok');
+    await carregarFaltas();
+    renderFaltasModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
 }
 
 /* ============================================================
    MODAL — FOLGAS
    ============================================================ */
-async function abrirModalFolgas(empId) {
-  const emp = cadastro.find(c => c.id === empId);
+function abrirModalFolgas(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
   if (!emp) return;
-
-  const padrao = mesPadrao();
+  var padrao = mesPadrao();
   modal.tipo = 'folgas';
   modal.empId = empId;
   modal.empNome = emp.nome;
   modal.mes = padrao.mes;
   modal.ano = padrao.ano;
 
-  const filterBar = `
-    <div class="modal-filter-bar">
-      <label>Mês/Ano:</label>
-      <select id="modal-mes" onchange="mudarMesFolgas()">${getMesesOptions(modal.mes)}</select>
-      <select id="modal-ano" onchange="mudarMesFolgas()">${getAnosOptions(modal.ano)}</select>
-    </div>
-  `;
+  var filterBar = '<div class="modal-filter-bar">' +
+    '<label>Mês/Ano:</label>' +
+    '<select id="modal-mes" onchange="mudarMesFolgas()">' + getMesesOptions(modal.mes) + '</select>' +
+    '<select id="modal-ano" onchange="mudarMesFolgas()">' + getAnosOptions(modal.ano) + '</select>' +
+  '</div>';
 
-  abrirModal('📆 Folgas — ' + emp.nome, 'Gerencie as folgas do mês', {
-    showSave: true,
-    saveLabel: '💾 Salvar Folgas',
-    filterBar,
-    body: '<div class="loading show"><span class="spinner"></span> Carregando...</div>'
-  });
-
-  await carregarFolgasModal();
-}
-
-async function carregarFolgasModal() {
-  await Promise.all([carregarFolgas(), carregarFeriados()]);
-
-  const nomeL = modal.empNome.toLowerCase();
-  const mesAno = modal.mes + '/' + modal.ano;
-
-  modal.originais = folgas.filter(f =>
-    f.funcionario.toLowerCase() === nomeL && f.data.endsWith(mesAno)
-  );
-
-  modal.atuais = modal.originais.map(f => ({
-    data: f.data,
-    origem: f.origem,
-    feriadoVinculado: f.feriadoVinculado || null,
-    _row: f._row,
-    _original: true
-  }));
-
+  abrirModal('📆 Folgas — ' + emp.nome, 'Lançamentos existentes em cima, novo embaixo', { filterBar: filterBar });
   renderFolgasModal();
 }
 
 function renderFolgasModal() {
-  const lista = modal.atuais;
+  var nomeL = modal.empNome.toLowerCase();
+  var mesAno = modal.mes + '/' + modal.ano;
+  var lista = folgas.filter(function(f) { return f.funcionario.toLowerCase() === nomeL && f.data.slice(-7) === mesAno; })
+    .sort(function(a,b) { return dataToNum(b.data) - dataToNum(a.data); });
 
-  // Feriados pendentes (para vincular)
-  const nomeL = modal.empNome.toLowerCase();
-  const pendentes = feriados
-    .filter(f => f.funcionario.toLowerCase() === nomeL && f.status === 'pendente')
-    .sort((a,b) => dataToNum(a.data) - dataToNum(b.data));
+  var pendentes = feriados
+    .filter(function(f) { return f.funcionario.toLowerCase() === nomeL && f.status === 'pendente'; })
+    .sort(function(a,b) { return dataToNum(a.data) - dataToNum(b.data); });
 
-  // Feriados vinculados a essas folgas (mesmo se compensados)
-  const vinculados = new Set(
-    modal.atuais.filter(f => f.origem === 'feriado' && f.feriadoVinculado).map(f => f.feriadoVinculado)
-  );
+  var opcoesFer = pendentes.map(function(fer) {
+    return '<option value="' + fer._row + '">' + fer.data + ' (' + getDayOfWeek(fer.data) + ')</option>';
+  }).join('');
 
-  const todosDisponiveis = [...pendentes];
-  vinculados.forEach(rowFer => {
-    if (!todosDisponiveis.find(x => x._row === rowFer)) {
-      const fer = feriados.find(x => x._row === rowFer);
-      if (fer) todosDisponiveis.push(fer);
-    }
-  });
-  todosDisponiveis.sort((a,b) => dataToNum(a.data) - dataToNum(b.data));
+  var itens = '';
+  if (lista.length === 0) {
+    itens = '<div class="empty-row">Nenhuma folga lançada neste mês</div>';
+  } else {
+    itens = lista.map(function(f) {
+      var detalhe = '';
+      if (f.origem === 'feriado' && f.feriadoVinculado) {
+        var fer = feriados.filter(function(x) { return x._row === f.feriadoVinculado; })[0];
+        detalhe = fer ? '🏖️ Compensa feriado de ' + fer.data : '🏖️ Feriado (vínculo perdido)';
+      } else {
+        detalhe = '📊 Debitado do banco (-8h)';
+      }
+      return '<div class="existing-item">' +
+        '<div class="info">' +
+          '<span class="main">' + f.data + ' <small style="font-weight:400;color:#94a3b8;">(' + getDayOfWeek(f.data) + ')</small></span>' +
+          '<span class="sub">' + detalhe + '</span>' +
+        '</div>' +
+        '<div class="acoes">' +
+          '<button class="edit" onclick="editarFolga(' + f._row + ')" title="Editar">✏️</button>' +
+          '<button class="del" onclick="excluirFolga(' + f._row + ', \'' + escapeHtml(f.data) + '\')" title="Excluir">🗑</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
 
-  const temFeriadosPendentes = pendentes.length > 0;
+  var avisoSemFer = pendentes.length === 0
+    ? '<div style="background:#fef2f2; padding:10px 14px; border-radius:8px; font-size:12px; color:#991b1b; margin-bottom:12px;">⚠️ Nenhum feriado pendente. Você só pode lançar folga debitando do banco.</div>'
+    : '';
 
-  const html = `
-    <div class="section">
-      <div class="section-head">
-        <div class="section-title">📆 Folgas em ${modal.mes}/${modal.ano} <span class="count">${lista.length}</span></div>
-        <div style="font-size:11px; color:#64748b;">
-          ${temFeriadosPendentes 
-            ? `🏖️ ${pendentes.length} feriado(s) pendente(s)` 
-            : '⚠️ Nenhum feriado pendente — apenas débito do banco'}
-        </div>
-      </div>
-      <div>
-        ${lista.length === 0
-          ? '<div class="empty-row">Nenhuma folga lançada neste mês</div>'
-          : lista.map((f, i) => {
-            const ferSel = f.feriadoVinculado;
-            const opcoesFer = todosDisponiveis.map(fer => `
-              <option value="${fer._row}" ${ferSel == fer._row ? 'selected' : ''}>
-                ${fer.data} (${getDayOfWeek(fer.data)})${fer.status === 'compensado' ? ' ✓' : ''}
-              </option>
-            `).join('');
+  var html = '<div class="section">' +
+    '<div class="section-head">' +
+      '<div class="section-title">📆 Folgas lançadas em ' + modal.mes + '/' + modal.ano + ' <span class="count">' + lista.length + '</span></div>' +
+    '</div>' +
+    '<div>' + itens + '</div>' +
+  '</div>' +
 
-            const mostrarFer = f.origem === 'feriado' && todosDisponiveis.length > 0;
-
-            return `
-              <div class="row-item folga" style="${mostrarFer ? '' : 'grid-template-columns: 1.5fr 2fr 1fr 40px;'}">
-                <input type="text" value="${f.data}" placeholder="Data folga dd/mm/aaaa" oninput="modal.atuais[${i}].data = this.value">
-                <select onchange="trocarOrigem(${i}, this.value)">
-                  <option value="feriado" ${f.origem === 'feriado' ? 'selected' : ''} ${!temFeriadosPendentes && !vinculados.size ? 'disabled' : ''}>
-                    🏖️ Pagar Feriado ${todosDisponiveis.length ? `(${todosDisponiveis.length})` : '(sem)'}
-                  </option>
-                  <option value="banco" ${f.origem === 'banco' ? 'selected' : ''}>📊 Debitar do Banco</option>
-                </select>
-                ${mostrarFer
-                  ? `<select onchange="modal.atuais[${i}].feriadoVinculado = parseInt(this.value)">
-                      <option value="">-- Selecione o feriado --</option>
-                      ${opcoesFer}
-                    </select>`
-                  : `<div style="font-size:11px; color:#94a3b8; text-align:center; padding:8px;">—</div>`
-                }
-                <button class="row-del" onclick="removerItemAtual(${i})">🗑</button>
-              </div>
-            `;
-          }).join('')
-        }
-      </div>
-      <button class="add-btn" onclick="adicionarItemAtual()" style="margin-top:8px;">＋ Adicionar folga</button>
-    </div>
-  `;
+  '<div class="new-form">' +
+    '<div class="new-title">➕ Nova folga</div>' +
+    avisoSemFer +
+    '<div class="fields-grid folga">' +
+      '<input type="text" id="new-folga-data" placeholder="Data dd/mm/aaaa">' +
+      '<select id="new-folga-origem" onchange="toggleNewFolgaFeriado()">' +
+        '<option value="banco"' + (pendentes.length === 0 ? ' selected' : '') + '>📊 Debitar do Banco</option>' +
+        '<option value="feriado"' + (pendentes.length > 0 ? ' selected' : '') + (pendentes.length === 0 ? ' disabled' : '') + '>🏖️ Pagar Feriado</option>' +
+      '</select>' +
+      '<select id="new-folga-feriado" style="display:' + (pendentes.length > 0 ? 'block' : 'none') + ';">' +
+        '<option value="">-- Selecione o feriado --</option>' +
+        opcoesFer +
+      '</select>' +
+    '</div>' +
+    '<div class="actions">' +
+      '<button class="btn-sm success" onclick="adicionarFolga()">➕ Adicionar folga</button>' +
+    '</div>' +
+  '</div>';
 
   document.getElementById('modal-body').innerHTML = html;
+  toggleNewFolgaFeriado();
 }
 
-function trocarOrigem(i, novaOrigem) {
-  modal.atuais[i].origem = novaOrigem;
-  if (novaOrigem === 'banco') {
-    modal.atuais[i].feriadoVinculado = null;
-  } else if (novaOrigem === 'feriado') {
-    // Se não tem vínculo, tenta selecionar o primeiro disponível
-    if (!modal.atuais[i].feriadoVinculado) {
-      const nomeL = modal.empNome.toLowerCase();
-      const pendentes = feriados
-        .filter(f => f.funcionario.toLowerCase() === nomeL && f.status === 'pendente')
-        .sort((a,b) => dataToNum(a.data) - dataToNum(b.data));
-      if (pendentes.length > 0) modal.atuais[i].feriadoVinculado = pendentes[0]._row;
-    }
-  }
-  renderFolgasModal();
+function toggleNewFolgaFeriado() {
+  var origem = document.getElementById('new-folga-origem').value;
+  var sel = document.getElementById('new-folga-feriado');
+  if (sel) sel.style.display = origem === 'feriado' ? 'block' : 'none';
 }
 
 function mudarMesFolgas() {
   modal.mes = document.getElementById('modal-mes').value;
   modal.ano = document.getElementById('modal-ano').value;
-  carregarFolgasModal();
+  renderFolgasModal();
+}
+
+async function adicionarFolga() {
+  var data = document.getElementById('new-folga-data').value.trim();
+  var origem = document.getElementById('new-folga-origem').value;
+  var feriadoRow = document.getElementById('new-folga-feriado').value;
+  if (!data) return toast('Preencha a data', 'err');
+  if (origem === 'feriado' && !feriadoRow) return toast('Selecione o feriado', 'err');
+
+  var payload = { funcionario: modal.empNome, data: data, origem: origem };
+  if (origem === 'feriado') payload.feriadoRow = parseInt(feriadoRow);
+
+  var r = await api('addFolga', payload);
+  if (r.ok) {
+    toast('✅ Folga adicionada', 'ok');
+    await Promise.all([carregarFolgas(), carregarFeriados()]);
+    renderFolgasModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
+}
+
+async function editarFolga(rowIndex) {
+  var f = folgas.filter(function(x) { return x._row === rowIndex; })[0];
+  if (!f) return;
+  var nomeL = modal.empNome.toLowerCase();
+
+  var pendentes = feriados
+    .filter(function(x) { return x.funcionario.toLowerCase() === nomeL && x.status === 'pendente'; })
+    .sort(function(a,b) { return dataToNum(a.data) - dataToNum(b.data); });
+
+  var opcoes = pendentes.map(function(fer) {
+    return '<option value="' + fer._row + '"' + (f.feriadoVinculado == fer._row ? ' selected' : '') + '>' + fer.data + ' (' + getDayOfWeek(fer.data) + ')</option>';
+  }).join('');
+
+  var campos = '<div><label>Data</label><input type="text" id="edit-folga-data" value="' + escapeHtml(f.data) + '"></div>' +
+    '<div><label>Origem</label>' +
+      '<select id="edit-folga-origem" onchange="document.getElementById(\'edit-folga-feriado-wrap\').style.display=this.value===\'feriado\'?\'block\':\'none\'">' +
+        '<option value="banco"' + (f.origem === 'banco' ? ' selected' : '') + '>📊 Debitar do Banco</option>' +
+        '<option value="feriado"' + (f.origem === 'feriado' ? ' selected' : '') + '>🏖️ Pagar Feriado</option>' +
+      '</select>' +
+    '</div>' +
+    '<div id="edit-folga-feriado-wrap" style="display:' + (f.origem === 'feriado' ? 'block' : 'none') + ';">' +
+      '<label>Feriado vinculado</label>' +
+      '<select id="edit-folga-feriado">' +
+        '<option value="">-- Selecione --</option>' +
+        opcoes +
+      '</select>' +
+    '</div>';
+
+  abrirMiniModal('✏️ Editar Folga', campos, async function() {
+    var data = document.getElementById('edit-folga-data').value.trim();
+    var origem = document.getElementById('edit-folga-origem').value;
+    var feriadoRow = document.getElementById('edit-folga-feriado').value;
+    if (!data) return toast('Preencha a data', 'err');
+    if (origem === 'feriado' && !feriadoRow) return toast('Selecione o feriado', 'err');
+
+    var del = await api('deleteFolga', { rowIndex: rowIndex });
+    if (!del.ok) return toast('❌ ' + del.error, 'err');
+    var payload = { funcionario: modal.empNome, data: data, origem: origem };
+    if (origem === 'feriado') payload.feriadoRow = parseInt(feriadoRow);
+    var add = await api('addFolga', payload);
+    if (add.ok) {
+      toast('✅ Folga atualizada', 'ok');
+      fecharMiniModal();
+      await Promise.all([carregarFolgas(), carregarFeriados()]);
+      renderFolgasModal();
+      renderBanco();
+    } else toast('❌ ' + add.error, 'err');
+  });
+}
+
+async function excluirFolga(rowIndex, dataLabel) {
+  if (!confirm('Excluir a folga de ' + dataLabel + '?')) return;
+  var r = await api('deleteFolga', { rowIndex: rowIndex });
+  if (r.ok) {
+    toast('🗑 Excluída', 'ok');
+    await Promise.all([carregarFolgas(), carregarFeriados()]);
+    renderFolgasModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
 }
 
 /* ============================================================
    MODAL — FERIADOS
    ============================================================ */
-async function abrirModalFeriados(empId) {
-  const emp = cadastro.find(c => c.id === empId);
+function abrirModalFeriados(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
   if (!emp) return;
-
-  const padrao = mesPadrao();
+  var padrao = mesPadrao();
   modal.tipo = 'feriados';
   modal.empId = empId;
   modal.empNome = emp.nome;
   modal.mes = padrao.mes;
   modal.ano = padrao.ano;
 
-  const filterBar = `
-    <div class="modal-filter-bar">
-      <label>Mês/Ano:</label>
-      <select id="modal-mes" onchange="mudarMesFeriados()">${getMesesOptions(modal.mes)}</select>
-      <select id="modal-ano" onchange="mudarMesFeriados()">${getAnosOptions(modal.ano)}</select>
-    </div>
-  `;
+  var filterBar = '<div class="modal-filter-bar">' +
+    '<label>Mês/Ano:</label>' +
+    '<select id="modal-mes" onchange="mudarMesFeriados()">' + getMesesOptions(modal.mes) + '</select>' +
+    '<select id="modal-ano" onchange="mudarMesFeriados()">' + getAnosOptions(modal.ano) + '</select>' +
+  '</div>';
 
-  abrirModal('🏖️ Feriados Trabalhados — ' + emp.nome, 'Gerencie os feriados trabalhados do mês', {
-    showSave: true,
-    saveLabel: '💾 Salvar Feriados',
-    filterBar,
-    body: '<div class="loading show"><span class="spinner"></span> Carregando...</div>'
-  });
-
-  await carregarFeriadosModal();
-}
-
-async function carregarFeriadosModal() {
-  await carregarFeriados();
-  const nomeL = modal.empNome.toLowerCase();
-  const mesAno = modal.mes + '/' + modal.ano;
-
-  modal.originais = feriados.filter(f =>
-    f.funcionario.toLowerCase() === nomeL && f.data.endsWith(mesAno)
-  );
-
-  modal.atuais = modal.originais.map(f => ({
-    data: f.data,
-    _row: f._row,
-    _original: true
-  }));
-
+  abrirModal('🏖️ Feriados Trabalhados — ' + emp.nome, 'Lançamentos existentes em cima, novo embaixo', { filterBar: filterBar });
   renderFeriadosModal();
 }
 
 function renderFeriadosModal() {
-  const lista = modal.atuais;
+  var nomeL = modal.empNome.toLowerCase();
+  var mesAno = modal.mes + '/' + modal.ano;
+  var lista = feriados.filter(function(f) { return f.funcionario.toLowerCase() === nomeL && f.data.slice(-7) === mesAno; })
+    .sort(function(a,b) { return dataToNum(b.data) - dataToNum(a.data); });
 
-  const html = `
-    <div class="section">
-      <div class="section-head">
-        <div class="section-title">🏖️ Feriados em ${modal.mes}/${modal.ano} <span class="count">${lista.length}</span></div>
-      </div>
-      <div style="background:#fffbeb; padding:10px 14px; border-radius:8px; font-size:12px; color:#92400e; margin-bottom:10px;">
-        ℹ️ O status (pendente/compensado) é gerenciado automaticamente pelo sistema.
-      </div>
-      <div>
-        ${lista.length === 0
-          ? '<div class="empty-row">Nenhum feriado trabalhado neste mês</div>'
-          : lista.map((f, i) => `
-            <div class="row-item feriado">
-              <input type="text" value="${f.data}" placeholder="dd/mm/aaaa" oninput="modal.atuais[${i}].data = this.value">
-              <div style="font-size:12px; color:#64748b; padding:8px 12px; background:#f8fafc; border-radius:6px; text-align:center; border:1px solid #e2e8f0;">
-                ℹ️ Status gerenciado automaticamente
-              </div>
-              <button class="row-del" onclick="removerItemAtual(${i})">🗑</button>
-            </div>
-          `).join('')
-        }
-      </div>
-      <button class="add-btn" onclick="adicionarItemAtual()" style="margin-top:8px;">＋ Adicionar feriado</button>
-    </div>
-  `;
+  var itens = '';
+  if (lista.length === 0) {
+    itens = '<div class="empty-row">Nenhum feriado lançado neste mês</div>';
+  } else {
+    itens = lista.map(function(f) {
+      return '<div class="existing-item">' +
+        '<div class="info">' +
+          '<span class="main">' + f.data + ' <small style="font-weight:400;color:#94a3b8;">(' + getDayOfWeek(f.data) + ')</small></span>' +
+          '<span class="sub">' + (f.status === 'compensado' ? '✅ Compensado' : '⏳ Pendente') + '</span>' +
+        '</div>' +
+        '<div class="acoes">' +
+          '<button class="del" onclick="excluirFeriado(' + f._row + ', \'' + escapeHtml(f.data) + '\')" title="Excluir">🗑</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  var html = '<div class="section">' +
+    '<div class="section-head">' +
+      '<div class="section-title">🏖️ Feriados lançados em ' + modal.mes + '/' + modal.ano + ' <span class="count">' + lista.length + '</span></div>' +
+    '</div>' +
+    '<div style="background:#fffbeb; padding:10px 14px; border-radius:8px; font-size:12px; color:#92400e; margin-bottom:10px;">' +
+      'ℹ️ O status (pendente/compensado) é atualizado automaticamente ao lançar/excluir folga vinculada.' +
+    '</div>' +
+    '<div>' + itens + '</div>' +
+  '</div>' +
+
+  '<div class="new-form">' +
+    '<div class="new-title">➕ Novo feriado</div>' +
+    '<div class="fields-grid feriado">' +
+      '<input type="text" id="new-feriado-data" placeholder="Data trabalhada dd/mm/aaaa">' +
+    '</div>' +
+    '<div class="actions">' +
+      '<button class="btn-sm success" onclick="adicionarFeriado()">➕ Adicionar feriado</button>' +
+    '</div>' +
+  '</div>';
 
   document.getElementById('modal-body').innerHTML = html;
 }
@@ -1571,83 +1796,241 @@ function renderFeriadosModal() {
 function mudarMesFeriados() {
   modal.mes = document.getElementById('modal-mes').value;
   modal.ano = document.getElementById('modal-ano').value;
-  carregarFeriadosModal();
+  renderFeriadosModal();
+}
+
+async function adicionarFeriado() {
+  var data = document.getElementById('new-feriado-data').value.trim();
+  if (!data) return toast('Preencha a data', 'err');
+  var r = await api('addFeriado', { funcionario: modal.empNome, data: data });
+  if (r.ok) {
+    toast('✅ Feriado adicionado', 'ok');
+    await carregarFeriados();
+    renderFeriadosModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
+}
+
+async function excluirFeriado(rowIndex, dataLabel) {
+  if (!confirm('Excluir o feriado de ' + dataLabel + '? Se houver folga vinculada, ela também será removida.')) return;
+  var r = await api('deleteFeriado', { rowIndex: rowIndex });
+  if (r.ok) {
+    toast('🗑 Excluído', 'ok');
+    await Promise.all([carregarFeriados(), carregarFolgas()]);
+    renderFeriadosModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
+}
+
+/* ============================================================
+   MODAL — FERIADOS PENDENTES
+   ============================================================ */
+function abrirModalFeriadosPendentes(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
+  if (!emp) return;
+  var nomeL = emp.nome.toLowerCase();
+  var pendentes = feriados
+    .filter(function(f) { return f.funcionario.toLowerCase() === nomeL && f.status === 'pendente'; })
+    .sort(function(a,b) { return dataToNum(a.data) - dataToNum(b.data); });
+
+  var html = '';
+  if (pendentes.length === 0) {
+    html = '<div class="empty"><span class="empty-icon">✅</span>Nenhum feriado pendente. Tudo compensado!</div>';
+  } else {
+    var linhas = pendentes.map(function(f) {
+      return '<tr><td><b>' + f.data + '</b></td><td>' + getDayOfWeek(f.data) + '</td></tr>';
+    }).join('');
+    html = '<div class="section">' +
+      '<div class="section-head">' +
+        '<div class="section-title">🏖️ Feriados Pendentes <span class="count">' + pendentes.length + '</span></div>' +
+      '</div>' +
+      '<div style="background:#fffbeb; padding:10px 14px; border-radius:8px; font-size:12px; color:#92400e; margin-bottom:12px;">' +
+        'ℹ️ Estes feriados foram trabalhados e ainda não foram compensados com folga.' +
+      '</div>' +
+      '<table><thead><tr><th>Data</th><th>Dia da Semana</th></tr></thead><tbody>' + linhas + '</tbody></table>' +
+    '</div>';
+  }
+  abrirModal('🏖️ Feriados Pendentes — ' + emp.nome, 'Feriados trabalhados aguardando compensação', { body: html });
+}
+
+/* ============================================================
+   MODAL — RELATÓRIO BANCO
+   ============================================================ */
+function abrirRelBanco(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
+  if (!emp) return;
+  var nomeL = emp.nome.toLowerCase();
+  var registros = controle
+    .filter(function(c) { return c.funcionario.toLowerCase() === nomeL && c.saldoBancoRaw !== '' && c.saldoBanco !== 0; })
+    .sort(function(a,b) {
+      var pa = a.mesAno.split('/'), pb = b.mesAno.split('/');
+      return new Date(pa[1], pa[0]-1) - new Date(pb[1], pb[0]-1);
+    });
+  var folgasBanco = folgas.filter(function(f) { return f.funcionario.toLowerCase() === nomeL && f.origem === 'banco'; });
+  var totalLanc = registros.reduce(function(s,c) { return s + c.saldoBanco; }, 0);
+  var totalFolgas = folgasBanco.length * 8;
+  var saldoFinal = totalLanc - totalFolgas;
+
+  var html = '';
+  if (registros.length === 0 && folgasBanco.length === 0) {
+    html = '<div class="empty"><span class="empty-icon">📊</span>Nenhum lançamento de banco de horas.</div>';
+  } else {
+    var linhasReg = registros.map(function(c) {
+      var cor = c.saldoBanco >= 0 ? '#15803d' : '#b91c1c';
+      return '<tr>' +
+        '<td><b>' + c.mesAno + '</b></td>' +
+        '<td style="color:' + cor + '; font-weight:700;">' + fmtHoras(c.saldoBanco) + '</td>' +
+        '<td><small>' + escapeHtml(c.observacao || '—') + '</small></td>' +
+      '</tr>';
+    }).join('');
+
+    html += '<div class="section">' +
+      '<div class="section-head">' +
+        '<div class="section-title">📊 Histórico de Banco de Horas <span class="count">' + registros.length + ' mês(es)</span></div>' +
+      '</div>' +
+      '<table><thead><tr><th>Mês</th><th>Crédito/Débito</th><th>Observação</th></tr></thead><tbody>' + linhasReg + '</tbody></table>' +
+    '</div>';
+
+    if (folgasBanco.length > 0) {
+      var linhasFol = folgasBanco.slice().sort(function(a,b) { return dataToNum(a.data) - dataToNum(b.data); }).map(function(f) {
+        return '<tr>' +
+          '<td><b>' + f.data + '</b> <small style="color:#94a3b8;">(' + getDayOfWeek(f.data) + ')</small></td>' +
+          '<td style="color:#b91c1c; font-weight:700;">-8,00h</td>' +
+        '</tr>';
+      }).join('');
+      html += '<div class="section">' +
+        '<div class="section-head">' +
+          '<div class="section-title">📆 Folgas debitadas do banco <span class="count">' + folgasBanco.length + '</span></div>' +
+        '</div>' +
+        '<table><thead><tr><th>Data</th><th>Débito</th></tr></thead><tbody>' + linhasFol + '</tbody></table>' +
+      '</div>';
+    }
+
+    var corSaldo = saldoFinal >= 0 ? '#15803d' : '#b91c1c';
+    html += '<div class="he-resumo" style="background:#ecfdf5; border-color:#86efac;">' +
+      '<div>📈 Total Lançado: <span>' + fmtHoras(totalLanc) + '</span></div>' +
+      '<div>📉 Folgas (-8h cada): <span style="color:#b91c1c;">' + fmtHoras(-totalFolgas) + '</span></div>' +
+      '<div>💰 <b>Saldo Final:</b> <span style="color:' + corSaldo + '; font-size:16px;">' + fmtHoras(saldoFinal) + '</span></div>' +
+    '</div>';
+  }
+  abrirModal('📊 Banco de Horas — ' + emp.nome, 'Histórico completo mês a mês', { wide: true, body: html });
+}
+
+/* ============================================================
+   MODAL — RELATÓRIO HE
+   ============================================================ */
+function abrirRelHE(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
+  if (!emp) return;
+  var nomeL = emp.nome.toLowerCase();
+  var registros = controle
+    .filter(function(c) { return c.funcionario.toLowerCase() === nomeL && c.horaExtraRaw !== '' && c.horaExtra !== 0; })
+    .sort(function(a,b) {
+      var pa = a.mesAno.split('/'), pb = b.mesAno.split('/');
+      return new Date(pb[1], pb[0]-1) - new Date(pa[1], pa[0]-1);
+    });
+  var totalCredito = registros.filter(function(c) { return c.horaExtra > 0; })
+    .reduce(function(s,c) { return s + c.horaExtra; }, 0);
+  var totalPago = registros.filter(function(c) { return c.horaExtra < 0; })
+    .reduce(function(s,c) { return s + Math.abs(c.horaExtra); }, 0);
+  var saldoFinal = totalCredito - totalPago;
+
+  var html = '';
+  if (registros.length === 0) {
+    html = '<div class="empty"><span class="empty-icon">💵</span>Nenhum lançamento de hora extra.</div>';
+  } else {
+    var linhas = registros.map(function(c) {
+      var pos = c.horaExtra > 0;
+      var label = pos ? '🟡 Crédito' : '🟢 Pagamento';
+      var cor = pos ? '#d97706' : '#16a34a';
+      return '<tr>' +
+        '<td><b>' + c.mesAno + '</b></td>' +
+        '<td style="color:' + cor + '; font-weight:700;">' + (pos ? '' : '-') + fmtHoras(Math.abs(c.horaExtra)) + '</td>' +
+        '<td>' + label + '</td>' +
+        '<td><small>' + escapeHtml(c.observacao || '—') + '</small></td>' +
+      '</tr>';
+    }).join('');
+
+    html += '<div class="section">' +
+      '<div class="section-head">' +
+        '<div class="section-title">💵 Histórico de Horas Extras <span class="count">' + registros.length + ' lançamento(s)</span></div>' +
+      '</div>' +
+      '<table><thead><tr><th>Mês</th><th>Valor</th><th>Tipo</th><th>Observação</th></tr></thead><tbody>' + linhas + '</tbody></table>' +
+    '</div>';
+
+    var corSaldoHE = saldoFinal > 0.001 ? '#d97706' : (saldoFinal < -0.001 ? '#b91c1c' : '#64748b');
+    html += '<div class="he-resumo" style="background:#fffbeb; border-color:#fde68a;">' +
+      '<div>🟡 Total Créditos: <span style="color:#d97706;">' + fmtHoras(totalCredito) + '</span></div>' +
+      '<div>🟢 Total Pago: <span style="color:#16a34a;">' + fmtHoras(totalPago) + '</span></div>' +
+      '<div>💰 <b>Saldo a Pagar:</b> <span style="color:' + corSaldoHE + '; font-size:16px;">' + fmtHoras(saldoFinal) + '</span></div>' +
+    '</div>';
+  }
+  abrirModal('💵 Horas Extras — ' + emp.nome, 'Histórico completo de créditos e pagamentos', { wide: true, body: html });
 }
 
 /* ============================================================
    MODAL — ADVERTÊNCIAS
    ============================================================ */
-async function abrirModalAdvertencias(empId) {
-  const emp = cadastro.find(c => c.id === empId);
+function abrirModalAdvertencias(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
   if (!emp) return;
-
-  const padrao = mesPadrao();
+  var padrao = mesPadrao();
   modal.tipo = 'advertencias';
   modal.empId = empId;
   modal.empNome = emp.nome;
   modal.mes = padrao.mes;
   modal.ano = padrao.ano;
 
-  const filterBar = `
-    <div class="modal-filter-bar">
-      <label>Mês/Ano:</label>
-      <select id="modal-mes" onchange="mudarMesAdvertencias()">${getMesesOptions(modal.mes)}</select>
-      <select id="modal-ano" onchange="mudarMesAdvertencias()">${getAnosOptions(modal.ano)}</select>
-    </div>
-  `;
-
-  abrirModal('⚖️ Advertências — ' + emp.nome, 'Gerencie as advertências do mês', {
-    showSave: true,
-    saveLabel: '💾 Salvar Advertências',
-    filterBar,
-    body: '<div class="loading show"><span class="spinner"></span> Carregando...</div>'
-  });
-
-  await carregarAdvertenciasModal();
-}
-
-async function carregarAdvertenciasModal() {
-  await carregarAdvertencias();
-  const nomeL = modal.empNome.toLowerCase();
-  const mesAno = modal.mes + '/' + modal.ano;
-
-  modal.originais = advertencias.filter(a =>
-    a.funcionario.toLowerCase() === nomeL && a.data.endsWith(mesAno)
-  );
-
-  modal.atuais = modal.originais.map(a => ({
-    data: a.data,
-    motivo: a.motivo,
-    _row: a._row,
-    _original: true
-  }));
-
+  var filterBar = '<div class="modal-filter-bar">' +
+    '<label>Mês/Ano:</label>' +
+    '<select id="modal-mes" onchange="mudarMesAdvertencias()">' + getMesesOptions(modal.mes) + '</select>' +
+    '<select id="modal-ano" onchange="mudarMesAdvertencias()">' + getAnosOptions(modal.ano) + '</select>' +
+  '</div>';
+  abrirModal('⚖️ Advertências — ' + emp.nome, 'Lançamentos existentes em cima, novo embaixo', { filterBar: filterBar });
   renderAdvertenciasModal();
 }
 
 function renderAdvertenciasModal() {
-  const lista = modal.atuais;
+  var nomeL = modal.empNome.toLowerCase();
+  var mesAno = modal.mes + '/' + modal.ano;
+  var lista = advertencias.filter(function(a) { return a.funcionario.toLowerCase() === nomeL && a.data.slice(-7) === mesAno; })
+    .sort(function(a,b) { return dataToNum(b.data) - dataToNum(a.data); });
 
-  const html = `
-    <div class="section">
-      <div class="section-head">
-        <div class="section-title">⚖️ Advertências em ${modal.mes}/${modal.ano} <span class="count">${lista.length}</span></div>
-      </div>
-      <div>
-        ${lista.length === 0
-          ? '<div class="empty-row">Nenhuma advertência neste mês</div>'
-          : lista.map((a, i) => `
-            <div class="row-item advertencia">
-              <input type="text" value="${a.data}" placeholder="dd/mm/aaaa" oninput="modal.atuais[${i}].data = this.value">
-              <input type="text" value="${escapeHtml(a.motivo || '')}" placeholder="Motivo da advertência" oninput="modal.atuais[${i}].motivo = this.value">
-              <button class="row-del" onclick="removerItemAtual(${i})">🗑</button>
-            </div>
-          `).join('')
-        }
-      </div>
-      <button class="add-btn" onclick="adicionarItemAtual()" style="margin-top:8px;">＋ Adicionar advertência</button>
-    </div>
-  `;
+  var itens = '';
+  if (lista.length === 0) {
+    itens = '<div class="empty-row">Nenhuma advertência neste mês</div>';
+  } else {
+    itens = lista.map(function(a) {
+      return '<div class="existing-item">' +
+        '<div class="info">' +
+          '<span class="main">' + a.data + ' <small style="font-weight:400;color:#94a3b8;">(' + getDayOfWeek(a.data) + ')</small></span>' +
+          '<span class="sub">' + escapeHtml(a.motivo || '—') + '</span>' +
+        '</div>' +
+        '<div class="acoes">' +
+          '<button class="edit" onclick="editarAdvertencia(' + a._row + ')" title="Editar">✏️</button>' +
+          '<button class="del" onclick="excluirAdvertencia(' + a._row + ', \'' + escapeHtml(a.data) + '\')" title="Excluir">🗑</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  var html = '<div class="section">' +
+    '<div class="section-head">' +
+      '<div class="section-title">⚖️ Advertências em ' + modal.mes + '/' + modal.ano + ' <span class="count">' + lista.length + '</span></div>' +
+    '</div>' +
+    '<div>' + itens + '</div>' +
+  '</div>' +
+
+  '<div class="new-form">' +
+    '<div class="new-title">➕ Nova advertência</div>' +
+    '<div class="fields-grid advertencia">' +
+      '<input type="text" id="new-adv-data" placeholder="Data dd/mm/aaaa">' +
+      '<input type="text" id="new-adv-motivo" placeholder="Motivo">' +
+    '</div>' +
+    '<div class="actions">' +
+      '<button class="btn-sm success" onclick="adicionarAdvertencia()">➕ Adicionar advertência</button>' +
+    '</div>' +
+  '</div>';
 
   document.getElementById('modal-body').innerHTML = html;
 }
@@ -1655,162 +2038,150 @@ function renderAdvertenciasModal() {
 function mudarMesAdvertencias() {
   modal.mes = document.getElementById('modal-mes').value;
   modal.ano = document.getElementById('modal-ano').value;
-  carregarAdvertenciasModal();
+  renderAdvertenciasModal();
+}
+
+async function adicionarAdvertencia() {
+  var data = document.getElementById('new-adv-data').value.trim();
+  var motivo = document.getElementById('new-adv-motivo').value.trim();
+  if (!data || !motivo) return toast('Preencha data e motivo', 'err');
+  var r = await api('addAdvertencia', { funcionario: modal.empNome, data: data, motivo: motivo });
+  if (r.ok) {
+    toast('✅ Advertência adicionada', 'ok');
+    await carregarAdvertencias();
+    renderAdvertenciasModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
+}
+
+async function editarAdvertencia(rowIndex) {
+  var a = advertencias.filter(function(x) { return x._row === rowIndex; })[0];
+  if (!a) return;
+  var campos = '<div><label>Data</label><input type="text" id="edit-adv-data" value="' + escapeHtml(a.data) + '"></div>' +
+    '<div><label>Motivo</label><input type="text" id="edit-adv-motivo" value="' + escapeHtml(a.motivo || '') + '"></div>';
+  abrirMiniModal('✏️ Editar Advertência', campos, async function() {
+    var data = document.getElementById('edit-adv-data').value.trim();
+    var motivo = document.getElementById('edit-adv-motivo').value.trim();
+    if (!data || !motivo) return toast('Preencha data e motivo', 'err');
+    var del = await api('deleteAdvertencia', { rowIndex: rowIndex });
+    if (!del.ok) return toast('❌ ' + del.error, 'err');
+    var add = await api('addAdvertencia', { funcionario: modal.empNome, data: data, motivo: motivo });
+    if (add.ok) {
+      toast('✅ Atualizada', 'ok');
+      fecharMiniModal();
+      await carregarAdvertencias();
+      renderAdvertenciasModal();
+      renderBanco();
+    } else toast('❌ ' + add.error, 'err');
+  });
+}
+
+async function excluirAdvertencia(rowIndex, dataLabel) {
+  if (!confirm('Excluir a advertência de ' + dataLabel + '?')) return;
+  var r = await api('deleteAdvertencia', { rowIndex: rowIndex });
+  if (r.ok) {
+    toast('🗑 Excluída', 'ok');
+    await carregarAdvertencias();
+    renderAdvertenciasModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
 }
 
 /* ============================================================
-   MODAL — BANCO DE HORAS + HORA EXTRA
+   MODAL — BANCO / HE
    ============================================================ */
-async function abrirModalBancoHE(empId) {
-  const emp = cadastro.find(c => c.id === empId);
+function abrirModalBancoHE(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
   if (!emp) return;
-
-  const padrao = mesPadrao();
+  var padrao = mesPadrao();
   modal.tipo = 'bancohe';
   modal.empId = empId;
   modal.empNome = emp.nome;
   modal.mes = padrao.mes;
   modal.ano = padrao.ano;
 
-  const filterBar = `
-    <div class="modal-filter-bar">
-      <label>Mês/Ano:</label>
-      <select id="modal-mes" onchange="mudarMesBancoHE()">${getMesesOptions(modal.mes)}</select>
-      <select id="modal-ano" onchange="mudarMesBancoHE()">${getAnosOptions(modal.ano)}</select>
-    </div>
-  `;
-
-  abrirModal('📊 Banco de Horas / Hora Extra — ' + emp.nome, 'Gerencie banco de horas e horas extras do mês', {
-    showSave: true,
-    saveLabel: '💾 Salvar',
-    filterBar,
-    body: '<div class="loading show"><span class="spinner"></span> Carregando...</div>'
-  });
-
-  await carregarBancoHEModal();
-}
-
-async function carregarBancoHEModal() {
-  await carregarControle();
-  const nomeL = modal.empNome.toLowerCase();
-  const mesAno = modal.mes + '/' + modal.ano;
-
-  modal.ctrlOriginais = controle.filter(c =>
-    c.funcionario.toLowerCase() === nomeL && c.mesAno === mesAno
-  );
-
-  modal.ctrlAtuais = modal.ctrlOriginais.map(c => ({
-    saldoBanco: c.saldoBancoRaw,
-    horaExtra: c.horaExtraRaw,
-    observacao: c.observacao,
-    _row: c._row,
-    _original: true
-  }));
-
-  // Se não tem nenhum lançamento, adiciona um em branco
-  if (modal.ctrlAtuais.length === 0) {
-    modal.ctrlAtuais.push({
-      saldoBanco: '',
-      horaExtra: '',
-      observacao: '',
-      _row: null,
-      _original: false
-    });
-  }
-
+  var filterBar = '<div class="modal-filter-bar">' +
+    '<label>Mês/Ano:</label>' +
+    '<select id="modal-mes" onchange="mudarMesBancoHE()">' + getMesesOptions(modal.mes) + '</select>' +
+    '<select id="modal-ano" onchange="mudarMesBancoHE()">' + getAnosOptions(modal.ano) + '</select>' +
+  '</div>';
+  abrirModal('📊 Banco de Horas / Hora Extra — ' + emp.nome, 'Lançamentos do mês + novo lançamento', { filterBar: filterBar });
   renderBancoHEModal();
 }
 
 function renderBancoHEModal() {
-  const lista = modal.ctrlAtuais;
+  var nomeL = modal.empNome.toLowerCase();
+  var mesAno = modal.mes + '/' + modal.ano;
+  var todos = controle.filter(function(c) { return c.funcionario.toLowerCase() === nomeL && c.mesAno === mesAno; });
 
-  // Histórico com pagamentos (para ver os -12)
-  const nomeL = modal.empNome.toLowerCase();
-  const todosDoMes = controle.filter(c =>
-    c.funcionario.toLowerCase() === nomeL && c.mesAno === modal.mes + '/' + modal.ano
-  );
+  var saldoBH = 0, saldoHE = 0;
+  todos.forEach(function(c) { saldoBH += c.saldoBanco; saldoHE += c.horaExtra; });
 
-  // Saldo calculado
-  let saldoBH = 0, saldoHE = 0;
-  todosDoMes.forEach(c => {
-    saldoBH += c.saldoBanco;
-    saldoHE += c.horaExtra;
-  });
-
-  // Linhas do histórico (editáveis)
-  let histHtml = '';
-  if (todosDoMes.length === 0) {
+  var histHtml = '';
+  if (todos.length === 0) {
     histHtml = '<div class="empty-row">Nenhum lançamento neste mês</div>';
   } else {
-    histHtml = todosDoMes.map(c => {
-      const isPagamento = c.horaExtra < 0;
-      const temHEPositiva = c.horaExtra > 0;
-      const isPago = c.observacao && c.observacao.includes('HE paga');
+    histHtml = todos.map(function(c) {
+      var isPagamento = c.horaExtra < 0;
+      var temHEPositiva = c.horaExtra > 0;
+      var isPago = c.observacao && c.observacao.indexOf('HE paga') !== -1;
 
-      let cls = '';
+      var cls = '';
       if (isPago) cls = 'pago';
       else if (isPagamento) cls = 'pagamento';
 
-      const heLabel = c.horaExtraRaw !== '' ? fmtHoras(c.horaExtra) : '—';
-      const bhLabel = c.saldoBancoRaw !== '' ? fmtHoras(c.saldoBanco) : '—';
+      var heLabel = c.horaExtraRaw !== '' ? fmtHoras(c.horaExtra) : '—';
+      var bhLabel = c.saldoBancoRaw !== '' ? fmtHoras(c.saldoBanco) : '—';
+      var heCor = c.horaExtra >= 0 ? '#d97706' : '#16a34a';
 
-      const btnPagar = temHEPositiva
-        ? `<button class="btn-sm success" onclick="pagarHE(${c._row}, ${c.horaExtra})">💰 Pagar</button>`
-        : `<span style="color:#94a3b8; font-size:11px;">—</span>`;
+      var partes = [];
+      if (c.saldoBancoRaw !== '') partes.push('BH: <b>' + bhLabel + '</b>');
+      if (c.horaExtraRaw !== '') partes.push('HE: <b style="color:' + heCor + '">' + heLabel + '</b>');
+      var linhaPrincipal = partes.join(' ');
 
-      return `
-        <div class="he-line ${cls}">
-          <div><span class="info">BH:</span> <span class="valor">${bhLabel}</span></div>
-          <div><span class="info">HE:</span> <span class="valor ${c.horaExtra >= 0 ? 'pos' : 'neg'}">${heLabel}</span></div>
-          <div class="info">${escapeHtml(c.observacao || '—')}</div>
-          <div class="info">${isPago ? '✅ Pago' : (temHEPositiva ? '⏳ Aguardando' : '—')}</div>
-          <div style="text-align:right;">${btnPagar}</div>
-        </div>
-      `;
+      var statusTxt = isPago ? '✅ Pago' : (temHEPositiva ? '⏳ Aguardando pagamento' : '—');
+      var btnPagar = (temHEPositiva && !isPago)
+        ? '<button class="edit" onclick="pagarHE(' + c._row + ', ' + c.horaExtra + ')" title="Pagar HE">💰</button>'
+        : '';
+
+      return '<div class="existing-item ' + cls + '">' +
+        '<div class="info">' +
+          '<span class="main">' + linhaPrincipal + '</span>' +
+          '<span class="sub">' + escapeHtml(c.observacao || '—') + ' · ' + statusTxt + '</span>' +
+        '</div>' +
+        '<div class="acoes">' +
+          btnPagar +
+          '<button class="del" onclick="excluirControle(' + c._row + ')" title="Excluir">🗑</button>' +
+        '</div>' +
+      '</div>';
     }).join('');
   }
 
-  // Linha editável (só se não existir 1 lançamento do mês ainda, ou para editar o principal)
-  let editHtml = '';
-  if (modal.ctrlAtuais.length > 0) {
-    const c = modal.ctrlAtuais[0];
-    editHtml = `
-      <div class="section">
-        <div class="section-head">
-          <div class="section-title">📝 Lançamento do Mês</div>
-        </div>
-        <div class="row-item" style="grid-template-columns: 1fr 1fr 2fr;">
-          <div>
-            <label style="font-size:11px; font-weight:600; color:#475569; display:block; margin-bottom:4px;">SALDO BH (ex: 8,5)</label>
-            <input type="text" id="ctrl-bh" value="${escapeHtml(c.saldoBanco || '')}" placeholder="ex: 8,5" oninput="modal.ctrlAtuais[0].saldoBanco = this.value">
-          </div>
-          <div>
-            <label style="font-size:11px; font-weight:600; color:#475569; display:block; margin-bottom:4px;">HORA EXTRA (ex: 12)</label>
-            <input type="text" id="ctrl-he" value="${escapeHtml(c.horaExtra || '')}" placeholder="ex: 12" oninput="modal.ctrlAtuais[0].horaExtra = this.value">
-          </div>
-          <div>
-            <label style="font-size:11px; font-weight:600; color:#475569; display:block; margin-bottom:4px;">OBSERVAÇÃO</label>
-            <input type="text" id="ctrl-obs" value="${escapeHtml(c.observacao || '')}" placeholder="Observação (opcional)" oninput="modal.ctrlAtuais[0].observacao = this.value">
-          </div>
-        </div>
-      </div>
-    `;
-  }
+  var corSaldoBH = saldoBH >= 0 ? '#15803d' : '#b91c1c';
+  var corSaldoHE = saldoHE > 0.001 ? '#d97706' : (saldoHE < -0.001 ? '#16a34a' : '#64748b');
 
-  const html = `
-    ${editHtml}
+  var html = '<div class="section">' +
+    '<div class="section-head">' +
+      '<div class="section-title">📜 Lançamentos em ' + mesAno + ' <span class="count">' + todos.length + '</span></div>' +
+    '</div>' +
+    '<div>' + histHtml + '</div>' +
+    '<div class="he-resumo">' +
+      '<div>💰 Saldo BH: <span style="color:' + corSaldoBH + ';">' + fmtHoras(saldoBH) + '</span></div>' +
+      '<div>💵 Saldo HE: <span style="color:' + corSaldoHE + ';">' + fmtHoras(saldoHE) + '</span></div>' +
+    '</div>' +
+  '</div>' +
 
-    <div class="section">
-      <div class="section-head">
-        <div class="section-title">📜 Histórico do Mês <span class="count">${todosDoMes.length}</span></div>
-      </div>
-      <div>${histHtml}</div>
-      <div class="he-resumo">
-        <div>💰 Saldo BH: <span style="color:${saldoBH >= 0 ? '#15803d' : '#b91c1c'};">${fmtHoras(saldoBH)}</span></div>
-        <div>💵 Saldo HE: <span style="color:${saldoHE > 0.001 ? '#d97706' : (saldoHE < -0.001 ? '#16a34a' : '#64748b')};">${fmtHoras(saldoHE)}</span></div>
-      </div>
-    </div>
-  `;
+  '<div class="new-form">' +
+    '<div class="new-title">➕ Novo lançamento (' + mesAno + ')</div>' +
+    '<div class="fields-grid bancohe">' +
+      '<input type="text" id="new-ctrl-bh" placeholder="Saldo BH (ex: 8,5)">' +
+      '<input type="text" id="new-ctrl-he" placeholder="Hora Extra (ex: 12)">' +
+      '<input type="text" id="new-ctrl-obs" placeholder="Observação (opcional)">' +
+    '</div>' +
+    '<div class="actions">' +
+      '<button class="btn-sm success" onclick="adicionarControle()">➕ Adicionar lançamento</button>' +
+    '</div>' +
+  '</div>';
 
   document.getElementById('modal-body').innerHTML = html;
 }
@@ -1818,773 +2189,490 @@ function renderBancoHEModal() {
 function mudarMesBancoHE() {
   modal.mes = document.getElementById('modal-mes').value;
   modal.ano = document.getElementById('modal-ano').value;
-  carregarBancoHEModal();
+  renderBancoHEModal();
+}
+
+async function adicionarControle() {
+  var bh = document.getElementById('new-ctrl-bh').value.trim();
+  var he = document.getElementById('new-ctrl-he').value.trim();
+  var obs = document.getElementById('new-ctrl-obs').value.trim();
+  if (!bh && !he && !obs) return toast('Preencha ao menos um campo', 'err');
+
+  var r = await api('addControle', {
+    funcionario: modal.empNome,
+    mesAno: modal.mes + '/' + modal.ano,
+    saldoBanco: bh ? bh.replace(',', '.') : '',
+    horaExtra: he ? he.replace(',', '.') : '',
+    observacao: obs,
+    lancadoPor: sessNome || 'admin'
+  });
+  if (r.ok) {
+    toast('✅ Lançamento adicionado', 'ok');
+    await carregarControle();
+    renderBancoHEModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
+}
+
+async function excluirControle(rowIndex) {
+  if (!confirm('Excluir este lançamento?')) return;
+  var r = await api('deleteControle', { rowIndex: rowIndex });
+  if (r.ok) {
+    toast('🗑 Excluído', 'ok');
+    await carregarControle();
+    renderBancoHEModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
 }
 
 async function pagarHE(rowIndex, valorHE) {
-  const f = cadastro.find(c => c.id === modal.empId);
-  if (!f) return;
+  var valorAbs = Math.abs(valorHE);
+  var hoje = new Date().toLocaleDateString('pt-BR');
+  if (!confirm('Confirmar pagamento de ' + fmtHoras(valorAbs) + ' de HE?')) return;
 
-  const valorAbs = Math.abs(valorHE);
-  const mesAno = modal.mes + '/' + modal.ano;
-  const hoje = new Date().toLocaleDateString('pt-BR');
-
-  if (!confirm(`Confirmar pagamento de ${fmtHoras(valorAbs)} de Horas Extras para "${f.nome}" em ${mesAno}?\n\nO saldo será zerado com um lançamento de -${valorAbs.toFixed(2)}h.`)) return;
-
-  const r = await api('addControle', {
-    funcionario: f.nome,
-    mesAno: mesAno,
+  var r = await api('addControle', {
+    funcionario: modal.empNome,
+    mesAno: modal.mes + '/' + modal.ano,
     saldoBanco: '',
     horaExtra: (-valorAbs).toFixed(2),
-    observacao: `✅ HE paga em ${hoje}`,
+    observacao: '✅ HE paga em ' + hoje,
     lancadoPor: sessNome || 'admin'
   });
-
   if (r.ok) {
-    toast(`✅ HE de ${fmtHoras(valorAbs)} paga!`, 'ok');
-    await recarregarTudo();
-    await carregarBancoHEModal();
-  } else {
-    toast('❌ ' + (r.error || 'Erro'), 'err');
-  }
+    toast('✅ HE de ' + fmtHoras(valorAbs) + ' paga!', 'ok');
+    await carregarControle();
+    renderBancoHEModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
 }
 
 /* ============================================================
    MODAL — FÉRIAS
    ============================================================ */
-async function abrirModalFerias(empId) {
-  const emp = cadastro.find(c => c.id === empId);
+function abrirModalFerias(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
   if (!emp) return;
-
   modal.tipo = 'ferias';
   modal.empId = empId;
   modal.empNome = emp.nome;
 
-  abrirModal('🌴 Férias — ' + emp.nome, 'Gerencie os períodos de férias', {
-    showSave: true,
-    saveLabel: '💾 Salvar Férias',
-    body: '<div class="loading show"><span class="spinner"></span> Carregando...</div>'
-  });
-
-  await carregarFeriasModal();
-}
-
-async function carregarFeriasModal() {
-  await carregarFerias();
-  const nomeL = modal.empNome.toLowerCase();
-
-  modal.originais = ferias.filter(f => f.funcionario.toLowerCase() === nomeL);
-  modal.atuais = modal.originais.map(f => ({
-    inicio: f.inicio,
-    dias: String(f.dias),
-    status: f.status,
-    _row: f._row,
-    _original: true
-  }));
-
+  abrirModal('🌴 Férias — ' + emp.nome, 'Períodos cadastrados + novo período', {});
   renderFeriasModal();
 }
 
 function renderFeriasModal() {
-  const lista = modal.atuais;
+  var nomeL = modal.empNome.toLowerCase();
+  var lista = ferias.filter(function(f) { return f.funcionario.toLowerCase() === nomeL; })
+    .sort(function(a,b) { return dataToNum(b.inicio) - dataToNum(a.inicio); });
 
-  const html = `
-    <div class="section">
-      <div class="section-head">
-        <div class="section-title">🌴 Períodos de Férias <span class="count">${lista.length}</span></div>
-      </div>
-      <div style="background:#f8fafc; padding:10px 14px; border-radius:8px; font-size:12px; color:#475569; margin-bottom:10px;">
-        ℹ️ O fim e a data de retorno são calculados automaticamente (retorno pula domingo).
-      </div>
-      <div>
-        ${lista.length === 0
-          ? '<div class="empty-row">Nenhum período de férias</div>'
-          : lista.map((f, i) => `
-            <div class="row-item" style="grid-template-columns: 1.5fr 1fr 1.5fr 40px;">
-              <input type="text" value="${escapeHtml(f.inicio || '')}" placeholder="Início dd/mm/aaaa" oninput="modal.atuais[${i}].inicio = this.value">
-              <input type="text" value="${escapeHtml(f.dias || '')}" placeholder="Dias" oninput="modal.atuais[${i}].dias = this.value">
-              <select onchange="modal.atuais[${i}].status = this.value">
-                <option value="agendada" ${f.status === 'agendada' ? 'selected' : ''}>📅 Agendada</option>
-                <option value="gozada" ${f.status === 'gozada' ? 'selected' : ''}>✅ Gozada</option>
-                <option value="cancelada" ${f.status === 'cancelada' ? 'selected' : ''}>❌ Cancelada</option>
-              </select>
-              <button class="row-del" onclick="removerItemAtual(${i})">🗑</button>
-            </div>
-          `).join('')
-        }
-      </div>
-      <button class="add-btn" onclick="adicionarItemAtual()" style="margin-top:8px;">＋ Adicionar férias</button>
-    </div>
-  `;
+  var itens = '';
+  if (lista.length === 0) {
+    itens = '<div class="empty-row">Nenhum período de férias</div>';
+  } else {
+    itens = lista.map(function(f) {
+      var statusTxt = f.status === 'agendada' ? '📅 Agendada' : (f.status === 'gozada' ? '✅ Gozada' : '❌ Cancelada');
+      return '<div class="existing-item">' +
+        '<div class="info">' +
+          '<span class="main">' + f.inicio + ' → ' + f.fim + ' (' + f.dias + ' dias)</span>' +
+          '<span class="sub">Retorno: ' + f.retorno + ' · ' + statusTxt + '</span>' +
+        '</div>' +
+        '<div class="acoes">' +
+          '<button class="edit" onclick="editarFerias(' + f._row + ')" title="Editar">✏️</button>' +
+          '<button class="del" onclick="excluirFerias(' + f._row + ', \'' + escapeHtml(f.inicio) + '\')" title="Excluir">🗑</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  var html = '<div class="section">' +
+    '<div class="section-head">' +
+      '<div class="section-title">🌴 Períodos cadastrados <span class="count">' + lista.length + '</span></div>' +
+    '</div>' +
+    '<div>' + itens + '</div>' +
+  '</div>' +
+
+  '<div class="new-form">' +
+    '<div class="new-title">➕ Novo período de férias</div>' +
+    '<div style="background:#f8fafc; padding:8px 12px; border-radius:6px; font-size:12px; color:#475569; margin-bottom:12px;">' +
+      'ℹ️ Fim e retorno calculados automaticamente.' +
+    '</div>' +
+    '<div class="fields-grid ferias">' +
+      '<input type="text" id="new-ferias-inicio" placeholder="Início dd/mm/aaaa">' +
+      '<input type="text" id="new-ferias-dias" placeholder="Dias">' +
+      '<select id="new-ferias-status">' +
+        '<option value="agendada">📅 Agendada</option>' +
+        '<option value="gozada">✅ Gozada</option>' +
+        '<option value="cancelada">❌ Cancelada</option>' +
+      '</select>' +
+    '</div>' +
+    '<div class="actions">' +
+      '<button class="btn-sm success" onclick="adicionarFerias()">➕ Adicionar férias</button>' +
+    '</div>' +
+  '</div>';
 
   document.getElementById('modal-body').innerHTML = html;
 }
 
-/* ============================================================
-   MODAL — RELATÓRIO
-   ============================================================ */
-async function abrirModalRelatorio(empId) {
-  const emp = cadastro.find(c => c.id === empId);
-  if (!emp) return;
+async function adicionarFerias() {
+  var inicio = document.getElementById('new-ferias-inicio').value.trim();
+  var dias = document.getElementById('new-ferias-dias').value.trim();
+  var status = document.getElementById('new-ferias-status').value;
+  if (!inicio || !dias) return toast('Preencha início e dias', 'err');
 
-  const padrao = mesPadrao();
+  var r = await api('addFerias', { funcionario: modal.empNome, inicio: inicio, dias: dias, status: status });
+  if (r.ok) {
+    toast('✅ Férias adicionadas', 'ok');
+    await carregarFerias();
+    renderFeriasModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
+}
+
+async function editarFerias(rowIndex) {
+  var f = ferias.filter(function(x) { return x._row === rowIndex; })[0];
+  if (!f) return;
+  var campos = '<div><label>Início</label><input type="text" id="edit-fer-inicio" value="' + escapeHtml(f.inicio) + '"></div>' +
+    '<div><label>Dias</label><input type="text" id="edit-fer-dias" value="' + f.dias + '"></div>' +
+    '<div><label>Status</label>' +
+      '<select id="edit-fer-status">' +
+        '<option value="agendada"' + (f.status === 'agendada' ? ' selected' : '') + '>📅 Agendada</option>' +
+        '<option value="gozada"' + (f.status === 'gozada' ? ' selected' : '') + '>✅ Gozada</option>' +
+        '<option value="cancelada"' + (f.status === 'cancelada' ? ' selected' : '') + '>❌ Cancelada</option>' +
+      '</select>' +
+    '</div>';
+
+  abrirMiniModal('✏️ Editar Férias', campos, async function() {
+    var inicio = document.getElementById('edit-fer-inicio').value.trim();
+    var dias = document.getElementById('edit-fer-dias').value.trim();
+    var status = document.getElementById('edit-fer-status').value;
+    if (!inicio || !dias) return toast('Preencha início e dias', 'err');
+    var del = await api('deleteFerias', { rowIndex: rowIndex });
+    if (!del.ok) return toast('❌ ' + del.error, 'err');
+    var add = await api('addFerias', { funcionario: modal.empNome, inicio: inicio, dias: dias, status: status });
+    if (add.ok) {
+      toast('✅ Atualizado', 'ok');
+      fecharMiniModal();
+      await carregarFerias();
+      renderFeriasModal();
+      renderBanco();
+    } else toast('❌ ' + add.error, 'err');
+  });
+}
+
+async function excluirFerias(rowIndex, label) {
+  if (!confirm('Excluir o período iniciado em ' + label + '?')) return;
+  var r = await api('deleteFerias', { rowIndex: rowIndex });
+  if (r.ok) {
+    toast('🗑 Excluído', 'ok');
+    await carregarFerias();
+    renderFeriasModal();
+    renderBanco();
+  } else toast('❌ ' + (r.error || 'Erro'), 'err');
+}
+
+/* ============================================================
+   MODAL — RELATÓRIO (NOVO, ENXUTO)
+   ============================================================ */
+function abrirModalRelatorio(empId) {
+  var emp = cadastro.filter(function(c) { return c.id === empId; })[0];
+  if (!emp) return;
+  var padrao = mesPadrao();
   modal.tipo = 'relatorio';
   modal.empId = empId;
   modal.empNome = emp.nome;
   modal.mes = padrao.mes;
   modal.ano = padrao.ano;
-  modal.relFiltro = 'mes';
+  modal.relModo = 'mes'; // 'mes' | 'periodo' | 'tudo'
   modal.relInicio = '';
   modal.relFim = '';
 
-  const filterBar = `
-    <div class="modal-filter-bar">
-      <label>Filtro:</label>
-      <select id="rel-filtro" onchange="mudarFiltroRel()">
-        <option value="mes" ${modal.relFiltro === 'mes' ? 'selected' : ''}>📅 Mês/Ano</option>
-        <option value="periodo" ${modal.relFiltro === 'periodo' ? 'selected' : ''}>📆 Período</option>
-        <option value="tudo" ${modal.relFiltro === 'tudo' ? 'selected' : ''}>🌐 Todo o histórico</option>
-      </select>
-      <div id="rel-filtro-extra"></div>
-    </div>
-  `;
+  var filterBar = '<div class="modal-filter-bar">' +
+    '<label>Exibir:</label>' +
+    '<select id="rel-modo" onchange="mudarModoRel()">' +
+      '<option value="mes"' + (modal.relModo === 'mes' ? ' selected' : '') + '>📅 Mês específico</option>' +
+      '<option value="periodo"' + (modal.relModo === 'periodo' ? ' selected' : '') + '>📆 Período (de/até)</option>' +
+      '<option value="tudo"' + (modal.relModo === 'tudo' ? ' selected' : '') + '>🌐 Todo o histórico</option>' +
+    '</select>' +
+    '<div id="rel-extra"></div>' +
+  '</div>';
 
-  abrirModal('📄 Relatório — ' + emp.nome, 'Análise completa do funcionário', {
+  abrirModal('📄 Relatório — ' + emp.nome, 'Resumo enxuto dos lançamentos', {
     wide: true,
-    filterBar,
-    body: '<div class="loading show"><span class="spinner"></span> Carregando...</div>'
+    filterBar: filterBar
   });
-
-  renderFiltroExtra();
-  await carregarRelatorio();
-}
-
-function renderFiltroExtra() {
-  const extra = document.getElementById('rel-filtro-extra');
-  if (!extra) return;
-
-  if (modal.relFiltro === 'mes') {
-    extra.innerHTML = `
-      <select id="modal-mes" onchange="atualizarRel()">${getMesesOptions(modal.mes)}</select>
-      <select id="modal-ano" onchange="atualizarRel()">${getAnosOptions(modal.ano)}</select>
-    `;
-  } else if (modal.relFiltro === 'periodo') {
-    extra.innerHTML = `
-      <input type="text" id="rel-inicio" placeholder="De dd/mm/aaaa" value="${modal.relInicio}" oninput="modal.relInicio = this.value; atualizarRel();">
-      <input type="text" id="rel-fim" placeholder="Até dd/mm/aaaa" value="${modal.relFim}" oninput="modal.relFim = this.value; atualizarRel();">
-    `;
-  } else {
-    extra.innerHTML = `<span style="font-size:12px; color:#64748b;">Mostrando todo o histórico</span>`;
-  }
-}
-
-function mudarFiltroRel() {
-  modal.relFiltro = document.getElementById('rel-filtro').value;
-  renderFiltroExtra();
-  carregarRelatorio();
-}
-
-function atualizarRel() {
-  const elMes = document.getElementById('modal-mes');
-  const elAno = document.getElementById('modal-ano');
-  if (elMes) modal.mes = elMes.value;
-  if (elAno) modal.ano = elAno.value;
-  carregarRelatorio();
-}
-
-async function carregarRelatorio() {
-  await Promise.all([
-    carregarControle(), carregarFaltas(), carregarAdvertencias(),
-    carregarFeriados(), carregarFolgas(), carregarFerias()
-  ]);
+  renderRelExtra();
   renderRelatorio();
 }
 
+function renderRelExtra() {
+  var extra = document.getElementById('rel-extra');
+  if (!extra) return;
+
+  if (modal.relModo === 'mes') {
+    extra.innerHTML =
+      '<select id="modal-mes" onchange="atualizarRel()">' + getMesesOptions(modal.mes) + '</select>' +
+      '<select id="modal-ano" onchange="atualizarRel()">' + getAnosOptions(modal.ano) + '</select>';
+  } else if (modal.relModo === 'periodo') {
+    extra.innerHTML =
+      '<input type="text" id="rel-inicio" placeholder="De dd/mm/aaaa" value="' + (modal.relInicio || '') + '" oninput="modal.relInicio=this.value;renderRelatorio()">' +
+      '<input type="text" id="rel-fim" placeholder="Até dd/mm/aaaa" value="' + (modal.relFim || '') + '" oninput="modal.relFim=this.value;renderRelatorio()">';
+  } else {
+    extra.innerHTML = '<span style="font-size:12px; color:#64748b;">Mostrando tudo</span>';
+  }
+}
+
+function mudarModoRel() {
+  modal.relModo = document.getElementById('rel-modo').value;
+  renderRelExtra();
+  renderRelatorio();
+}
+
+function atualizarRel() {
+  var m = document.getElementById('modal-mes');
+  var a = document.getElementById('modal-ano');
+  if (m) modal.mes = m.value;
+  if (a) modal.ano = a.value;
+  renderRelatorio();
+}
+
+function _dentroDoFiltroData(dateStr) {
+  if (!dateStr) return false;
+  if (modal.relModo === 'tudo') return true;
+  if (modal.relModo === 'mes') {
+    return dateStr.slice(-7) === (modal.mes + '/' + modal.ano);
+  }
+  if (modal.relModo === 'periodo') {
+    var t = dataToNum(dateStr);
+    var ini = modal.relInicio ? dataToNum(modal.relInicio) : 0;
+    var fim = modal.relFim ? dataToNum(modal.relFim) : Infinity;
+    return t >= ini && t <= fim;
+  }
+  return true;
+}
+
+function _dentroDoFiltroMesAno(mesAno) {
+  if (modal.relModo === 'tudo') return true;
+  if (modal.relModo === 'mes') {
+    return mesAno === (modal.mes + '/' + modal.ano);
+  }
+  if (modal.relModo === 'periodo') {
+    var p = mesAno.split('/');
+    var ref = new Date(parseInt(p[1]), parseInt(p[0]) - 1, 15).getTime();
+    var ini = modal.relInicio ? dataToNum(modal.relInicio) : 0;
+    var fim = modal.relFim ? dataToNum(modal.relFim) : Infinity;
+    return ref >= ini && ref <= fim;
+  }
+  return true;
+}
+
 function renderRelatorio() {
-  const nomeL = modal.empNome.toLowerCase();
-  const agora = new Date().toLocaleString('pt-BR');
+  var nomeL = modal.empNome.toLowerCase();
+  var agora = new Date().toLocaleString('pt-BR');
 
-  // Função para verificar se uma data está no filtro
-  function inRange(dataStr) {
-    if (!dataStr) return false;
-    if (modal.relFiltro === 'tudo') return true;
-    if (modal.relFiltro === 'mes') {
-      return dataStr.endsWith(modal.mes + '/' + modal.ano);
-    }
-    if (modal.relFiltro === 'periodo') {
-      const t = dataToNum(dataStr);
-      const i = modal.relInicio ? dataToNum(modal.relInicio) : 0;
-      const f = modal.relFim ? dataToNum(modal.relFim) : Infinity;
-      return t >= i && t <= f;
-    }
-    return true;
-  }
+  var ctrlF  = controle.filter(function(c) { return c.funcionario.toLowerCase() === nomeL && _dentroDoFiltroMesAno(c.mesAno); });
+  var faltF  = faltas.filter(function(f) { return f.funcionario.toLowerCase() === nomeL && _dentroDoFiltroData(f.data); });
+  var advF   = advertencias.filter(function(a) { return a.funcionario.toLowerCase() === nomeL && _dentroDoFiltroData(a.data); });
+  var ferF   = feriados.filter(function(f) { return f.funcionario.toLowerCase() === nomeL && _dentroDoFiltroData(f.data); });
+  var folgF  = folgas.filter(function(f) { return f.funcionario.toLowerCase() === nomeL && _dentroDoFiltroData(f.data); });
+  var fer2F  = ferias.filter(function(f) { return f.funcionario.toLowerCase() === nomeL && _dentroDoFiltroData(f.inicio); });
 
-  // Filtro para mês/ano (Ctrl)
-  function ctrlInRange(mesAno) {
-    if (modal.relFiltro === 'tudo') return true;
-    if (modal.relFiltro === 'mes') {
-      return mesAno === (modal.mes + '/' + modal.ano);
-    }
-    if (modal.relFiltro === 'periodo') {
-      const [m, a] = mesAno.split('/');
-      const ref = new Date(parseInt(a), parseInt(m) - 1, 15).getTime();
-      const i = modal.relInicio ? dataToNum(modal.relInicio) : 0;
-      const f = modal.relFim ? dataToNum(modal.relFim) : Infinity;
-      return ref >= i && ref <= f;
-    }
-    return true;
-  }
-
-  // Dados filtrados
-  const ctrlF = controle.filter(c => c.funcionario.toLowerCase() === nomeL && ctrlInRange(c.mesAno));
-  const faltasF = faltas.filter(f => f.funcionario.toLowerCase() === nomeL && inRange(f.data));
-  const advF = advertencias.filter(a => a.funcionario.toLowerCase() === nomeL && inRange(a.data));
-  const ferF = feriados.filter(f => f.funcionario.toLowerCase() === nomeL && inRange(f.data));
-  const folgF = folgas.filter(f => f.funcionario.toLowerCase() === nomeL && inRange(f.data));
-  const fer2F = ferias.filter(f => f.funcionario.toLowerCase() === nomeL && inRange(f.inicio));
-
-  // Totais
-  let totalBH = ctrlF.reduce((s,c) => s + c.saldoBanco, 0);
-  const folgasBancoF = folgF.filter(f => f.origem === 'banco');
+  var totalBH = ctrlF.reduce(function(s,c) { return s + c.saldoBanco; }, 0);
+  var folgasBancoF = folgF.filter(function(f) { return f.origem === 'banco'; });
   totalBH -= folgasBancoF.length * 8;
-  const totalHE = ctrlF.reduce((s,c) => s + c.horaExtra, 0);
+  var totalHE = ctrlF.reduce(function(s,c) { return s + c.horaExtra; }, 0);
 
-  const faltasJust = faltasF.filter(f => f.comAtestado).length;
-  const faltasInjust = faltasF.filter(f => !f.comAtestado).length;
-  const feriadosTrab = ferF.length;
-  const feriadosPend = ferF.filter(f => f.status === 'pendente').length;
+  var faltasInjust = faltF.filter(function(f) { return !f.comAtestado; }).length;
+  var faltasJust = faltF.filter(function(f) { return f.comAtestado; }).length;
 
-  // Título do filtro
-  let filtroLabel = '';
-  if (modal.relFiltro === 'mes') {
-    const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-    filtroLabel = `${meses[parseInt(modal.mes) - 1]}/${modal.ano}`;
-  } else if (modal.relFiltro === 'periodo') {
-    filtroLabel = `De ${modal.relInicio || '—'} até ${modal.relFim || '—'}`;
+  // Período label
+  var periodoLabel = '';
+  if (modal.relModo === 'mes') {
+    periodoLabel = nomeMes(modal.mes) + '/' + modal.ano;
+  } else if (modal.relModo === 'periodo') {
+    periodoLabel = 'De ' + (modal.relInicio || '—') + ' até ' + (modal.relFim || '—');
   } else {
-    filtroLabel = 'Todo o histórico';
+    periodoLabel = 'Todo o histórico';
   }
 
-  // Monta HTML
-  let html = `
-    <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:16px; margin-bottom:20px;">
-      <h2 style="font-size:18px; font-weight:800; color:#0f172a;">RELATÓRIO — ${escapeHtml(modal.empNome).toUpperCase()}</h2>
-      <p style="color:#475569; font-size:13px; margin-top:6px;">Filtro: <b>${filtroLabel}</b></p>
-      <small style="color:#94a3b8;">Gerado em ${agora}</small>
-    </div>
+  // Resumo consolidado
+  var totalLanc = ctrlF.length + faltF.length + advF.length + ferF.length + folgF.length + fer2F.length;
 
-    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px;">
-      <div style="background:#f0f9ff; padding:14px; border-radius:10px; text-align:center; border:1px solid #bae6fd;">
-        <small style="color:#0369a1; font-size:10px; font-weight:600; text-transform:uppercase;">Banco Horas</small>
-        <div style="font-size:20px; font-weight:800; color:${totalBH >= 0 ? '#15803d' : '#b91c1c'}; margin-top:4px;">${fmtHoras(totalBH)}</div>
-      </div>
-      <div style="background:#fffbeb; padding:14px; border-radius:10px; text-align:center; border:1px solid #fde68a;">
-        <small style="color:#92400e; font-size:10px; font-weight:600; text-transform:uppercase;">Hora Extra</small>
-        <div style="font-size:20px; font-weight:800; color:#d97706; margin-top:4px;">${fmtHoras(totalHE)}</div>
-      </div>
-      <div style="background:#fee2e2; padding:14px; border-radius:10px; text-align:center; border:1px solid #fecaca;">
-        <small style="color:#991b1b; font-size:10px; font-weight:600; text-transform:uppercase;">Faltas Injust.</small>
-        <div style="font-size:20px; font-weight:800; color:#991b1b; margin-top:4px;">${faltasInjust}</div>
-      </div>
-      <div style="background:#dcfce7; padding:14px; border-radius:10px; text-align:center; border:1px solid #bbf7d0;">
-        <small style="color:#166534; font-size:10px; font-weight:600; text-transform:uppercase;">Faltas Just.</small>
-        <div style="font-size:20px; font-weight:800; color:#166534; margin-top:4px;">${faltasJust}</div>
-      </div>
-    </div>
+  var html = '<div class="rel-header">' +
+    '<h2>RELATÓRIO — ' + escapeHtml(modal.empNome).toUpperCase() + '</h2>' +
+    '<div class="periodo">📅 ' + periodoLabel + '</div>' +
+    '<div class="gerado">Gerado em ' + agora + ' · ' + totalLanc + ' lançamento(s) no total</div>' +
+  '</div>';
 
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:20px;">
-      <div style="background:#f8fafc; padding:12px; border-radius:10px; text-align:center; border:1px solid #e2e8f0;">
-        <small style="color:#64748b; font-size:10px; font-weight:600; text-transform:uppercase;">Advertências</small>
-        <div style="font-size:18px; font-weight:700; color:${advF.length > 0 ? '#dc2626' : '#0f172a'}; margin-top:2px;">${advF.length}</div>
-      </div>
-      <div style="background:#f8fafc; padding:12px; border-radius:10px; text-align:center; border:1px solid #e2e8f0;">
-        <small style="color:#64748b; font-size:10px; font-weight:600; text-transform:uppercase;">Folgas</small>
-        <div style="font-size:18px; font-weight:700; color:#0f172a; margin-top:2px;">${folgF.length}</div>
-      </div>
-      <div style="background:#f8fafc; padding:12px; border-radius:10px; text-align:center; border:1px solid #e2e8f0;">
-        <small style="color:#64748b; font-size:10px; font-weight:600; text-transform:uppercase;">Feriados Trab.</small>
-        <div style="font-size:18px; font-weight:700; color:#0f172a; margin-top:2px;">${feriadosTrab}${feriadosPend > 0 ? ` <span style="font-size:11px; color:#dc2626;">(${feriadosPend} pend.)</span>` : ''}</div>
-      </div>
-    </div>
-  `;
+  // Cards resumo
+  html += '<div class="rel-cards">' +
+    '<div class="rel-card blue">' +
+      '<div class="lbl">Banco de Horas</div>' +
+      '<div class="val">' + fmtHoras(totalBH) + '</div>' +
+    '</div>' +
+    '<div class="rel-card amber">' +
+      '<div class="lbl">Horas Extras</div>' +
+      '<div class="val">' + fmtHoras(totalHE) + '</div>' +
+    '</div>' +
+    '<div class="rel-card red">' +
+      '<div class="lbl">Faltas Injust.</div>' +
+      '<div class="val">' + faltasInjust + '</div>' +
+    '</div>' +
+    '<div class="rel-card green">' +
+      '<div class="lbl">Faltas Just.</div>' +
+      '<div class="val">' + faltasJust + '</div>' +
+    '</div>' +
+    '<div class="rel-card gray">' +
+      '<div class="lbl">Advertências</div>' +
+      '<div class="val">' + advF.length + '</div>' +
+    '</div>' +
+    '<div class="rel-card gray">' +
+      '<div class="lbl">Folgas</div>' +
+      '<div class="val">' + folgF.length + '</div>' +
+    '</div>' +
+  '</div>';
 
-  // Controle
-  html += `<h3 style="font-size:14px; font-weight:700; margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid #e2e8f0;">📊 Lançamentos Mensais</h3>`;
-  if (ctrlF.length === 0) {
-    html += '<p style="color:#94a3b8; font-size:12px;">Sem lançamentos no período.</p>';
-  } else {
-    html += `<table style="margin-bottom:20px;"><thead><tr><th>Mês</th><th>BH</th><th>HE</th><th>Obs</th></tr></thead><tbody>
-      ${ctrlF.slice().sort((a,b) => {
-        const [ma, aa] = a.mesAno.split('/');
-        const [mb, ab] = b.mesAno.split('/');
-        return new Date(ab, mb-1) - new Date(aa, ma-1);
-      }).map(c => `<tr>
-        <td><b>${c.mesAno}</b></td>
-        <td style="color:${c.saldoBanco >= 0 ? '#15803d' : '#b91c1c'}; font-weight:600;">${c.saldoBancoRaw !== '' ? fmtHoras(c.saldoBanco) : '—'}</td>
-        <td style="color:${c.horaExtra >= 0 ? '#d97706' : '#16a34a'}; font-weight:600;">${c.horaExtraRaw !== '' ? fmtHoras(c.horaExtra) : '—'}</td>
-        <td><small>${escapeHtml(c.observacao || '—')}</small></td>
-      </tr>`).join('')}
-    </tbody></table>`;
+  // === Lista de lançamentos organizada ===
+
+  // 1. Controle (BH/HE)
+  if (ctrlF.length > 0) {
+    var ctrlOrdenado = ctrlF.slice().sort(function(a,b) {
+      var pa = a.mesAno.split('/'), pb = b.mesAno.split('/');
+      return new Date(pb[1], pb[0]-1) - new Date(pa[1], pa[0]-1);
+    });
+    html += '<div class="rel-secao">' +
+      '<div class="rel-secao-title">📊 Banco de Horas / Hora Extra <span class="tag">' + ctrlF.length + '</span></div>' +
+      '<table><thead><tr><th>Mês</th><th>BH</th><th>HE</th><th>Observação</th></tr></thead><tbody>' +
+      ctrlOrdenado.map(function(c) {
+        var corB = c.saldoBanco >= 0 ? '#15803d' : '#b91c1c';
+        var corH = c.horaExtra >= 0 ? '#d97706' : '#16a34a';
+        return '<tr>' +
+          '<td><b>' + c.mesAno + '</b></td>' +
+          '<td style="color:' + corB + '; font-weight:600;">' + (c.saldoBancoRaw !== '' ? fmtHoras(c.saldoBanco) : '—') + '</td>' +
+          '<td style="color:' + corH + '; font-weight:600;">' + (c.horaExtraRaw !== '' ? fmtHoras(c.horaExtra) : '—') + '</td>' +
+          '<td><small>' + escapeHtml(c.observacao || '—') + '</small></td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table>' +
+    '</div>';
   }
 
-  // Faltas
-  html += `<h3 style="font-size:14px; font-weight:700; margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid #e2e8f0;">📋 Faltas</h3>`;
-  if (faltasF.length === 0) {
-    html += '<p style="color:#94a3b8; font-size:12px;">Nenhuma falta no período.</p>';
-  } else {
-    html += `<table style="margin-bottom:20px;"><thead><tr><th>Data</th><th>Atestado</th><th>Obs</th></tr></thead><tbody>
-      ${faltasF.slice().sort((a,b) => dataToNum(b.data) - dataToNum(a.data)).map(f => `<tr>
-        <td><b>${f.data}</b></td>
-        <td>${f.comAtestado ? '✅ Sim' : '❌ Não'}</td>
-        <td><small>${escapeHtml(f.observacao || '—')}</small></td>
-      </tr>`).join('')}
-    </tbody></table>`;
+  // 2. Faltas
+  if (faltF.length > 0) {
+    var faltOrd = faltF.slice().sort(function(a,b) { return dataToNum(b.data) - dataToNum(a.data); });
+    html += '<div class="rel-secao">' +
+      '<div class="rel-secao-title">📋 Faltas <span class="tag">' + faltF.length + '</span></div>' +
+      '<table><thead><tr><th>Data</th><th>Dia</th><th>Atestado</th><th>Observação</th></tr></thead><tbody>' +
+      faltOrd.map(function(f) {
+        return '<tr>' +
+          '<td><b>' + f.data + '</b></td>' +
+          '<td>' + getDayOfWeek(f.data) + '</td>' +
+          '<td>' + (f.comAtestado ? '✅ Sim' : '❌ Não') + '</td>' +
+          '<td><small>' + escapeHtml(f.observacao || '—') + '</small></td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table>' +
+    '</div>';
   }
 
-  // Advertências
-  html += `<h3 style="font-size:14px; font-weight:700; margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid #e2e8f0;">⚖️ Advertências</h3>`;
-  if (advF.length === 0) {
-    html += '<p style="color:#94a3b8; font-size:12px;">Nenhuma advertência no período.</p>';
-  } else {
-    html += `<table style="margin-bottom:20px;"><thead><tr><th>Data</th><th>Motivo</th></tr></thead><tbody>
-      ${advF.slice().sort((a,b) => dataToNum(b.data) - dataToNum(a.data)).map(a => `<tr>
-        <td><b>${a.data}</b></td>
-        <td>${escapeHtml(a.motivo || '—')}</td>
-      </tr>`).join('')}
-    </tbody></table>`;
+  // 3. Advertências
+  if (advF.length > 0) {
+    var advOrd = advF.slice().sort(function(a,b) { return dataToNum(b.data) - dataToNum(a.data); });
+    html += '<div class="rel-secao">' +
+      '<div class="rel-secao-title">⚖️ Advertências <span class="tag">' + advF.length + '</span></div>' +
+      '<table><thead><tr><th>Data</th><th>Dia</th><th>Motivo</th></tr></thead><tbody>' +
+      advOrd.map(function(a) {
+        return '<tr>' +
+          '<td><b>' + a.data + '</b></td>' +
+          '<td>' + getDayOfWeek(a.data) + '</td>' +
+          '<td>' + escapeHtml(a.motivo || '—') + '</td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table>' +
+    '</div>';
   }
 
-  // Folgas
-  html += `<h3 style="font-size:14px; font-weight:700; margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid #e2e8f0;">📆 Folgas</h3>`;
-  if (folgF.length === 0) {
-    html += '<p style="color:#94a3b8; font-size:12px;">Nenhuma folga no período.</p>';
-  } else {
-    html += `<table style="margin-bottom:20px;"><thead><tr><th>Data</th><th>Origem</th><th>Detalhe</th></tr></thead><tbody>
-      ${folgF.slice().sort((a,b) => dataToNum(b.data) - dataToNum(a.data)).map(f => {
-        let det = '—';
+  // 4. Folgas
+  if (folgF.length > 0) {
+    var folgOrd = folgF.slice().sort(function(a,b) { return dataToNum(b.data) - dataToNum(a.data); });
+    html += '<div class="rel-secao">' +
+      '<div class="rel-secao-title">📆 Folgas <span class="tag">' + folgF.length + '</span></div>' +
+      '<table><thead><tr><th>Data</th><th>Dia</th><th>Origem</th><th>Detalhe</th></tr></thead><tbody>' +
+      folgOrd.map(function(f) {
+        var det = f.origem === 'banco' ? 'Debita 8h do banco' : '—';
         if (f.origem === 'feriado' && f.feriadoVinculado) {
-          const fer = feriados.find(y => y._row === f.feriadoVinculado);
+          var fer = feriados.filter(function(y) { return y._row === f.feriadoVinculado; })[0];
           det = fer ? 'Compensa feriado de ' + fer.data : '(vínculo perdido)';
-        } else if (f.origem === 'banco') {
-          det = 'Debita 8h do banco';
         }
-        return `<tr>
-          <td><b>${f.data}</b> <small style="color:#94a3b8;">(${getDayOfWeek(f.data)})</small></td>
-          <td>${f.origem === 'feriado' ? '🏖️ Feriado' : '📊 Banco'}</td>
-          <td><small>${det}</small></td>
-        </tr>`;
-      }).join('')}
-    </tbody></table>`;
+        return '<tr>' +
+          '<td><b>' + f.data + '</b></td>' +
+          '<td>' + getDayOfWeek(f.data) + '</td>' +
+          '<td>' + (f.origem === 'feriado' ? '🏖️ Feriado' : '📊 Banco') + '</td>' +
+          '<td><small>' + det + '</small></td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table>' +
+    '</div>';
   }
 
-  // Feriados
-  html += `<h3 style="font-size:14px; font-weight:700; margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid #e2e8f0;">🏖️ Feriados Trabalhados</h3>`;
-  if (ferF.length === 0) {
-    html += '<p style="color:#94a3b8; font-size:12px;">Nenhum feriado trabalhado no período.</p>';
-  } else {
-    html += `<table style="margin-bottom:20px;"><thead><tr><th>Data</th><th>Status</th></tr></thead><tbody>
-      ${ferF.slice().sort((a,b) => dataToNum(b.data) - dataToNum(a.data)).map(f => `<tr>
-        <td><b>${f.data}</b> <small style="color:#94a3b8;">(${getDayOfWeek(f.data)})</small></td>
-        <td>${f.status === 'pendente' 
-          ? '<span style="background:#fffbeb; color:#92400e; padding:3px 10px; border-radius:6px; font-weight:600; font-size:11px;">⏳ PENDENTE</span>' 
-          : '<span style="background:#f0fdf4; color:#166534; padding:3px 10px; border-radius:6px; font-weight:600; font-size:11px;">✅ COMPENSADO</span>'}</td>
-      </tr>`).join('')}
-    </tbody></table>`;
+  // 5. Feriados trabalhados
+  if (ferF.length > 0) {
+    var ferOrd = ferF.slice().sort(function(a,b) { return dataToNum(b.data) - dataToNum(a.data); });
+    html += '<div class="rel-secao">' +
+      '<div class="rel-secao-title">🏖️ Feriados Trabalhados <span class="tag">' + ferF.length + '</span></div>' +
+      '<table><thead><tr><th>Data</th><th>Dia</th><th>Status</th></tr></thead><tbody>' +
+      ferOrd.map(function(f) {
+        var st = f.status === 'pendente' ? '⏳ Pendente' : '✅ Compensado';
+        return '<tr>' +
+          '<td><b>' + f.data + '</b></td>' +
+          '<td>' + getDayOfWeek(f.data) + '</td>' +
+          '<td>' + st + '</td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table>' +
+    '</div>';
   }
 
-  // Férias
-  html += `<h3 style="font-size:14px; font-weight:700; margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid #e2e8f0;">🌴 Férias</h3>`;
-  if (fer2F.length === 0) {
-    html += '<p style="color:#94a3b8; font-size:12px;">Nenhum período de férias no período.</p>';
-  } else {
-    html += `<table style="margin-bottom:20px;"><thead><tr><th>Início</th><th>Fim</th><th>Retorno</th><th>Dias</th><th>Status</th></tr></thead><tbody>
-      ${fer2F.slice().sort((a,b) => dataToNum(b.inicio) - dataToNum(a.inicio)).map(f => `<tr>
-        <td><b>${f.inicio}</b></td>
-        <td>${f.fim}</td>
-        <td>${f.retorno}</td>
-        <td>${f.dias}</td>
-        <td>${f.status}</td>
-      </tr>`).join('')}
-    </tbody></table>`;
+  // 6. Férias
+  if (fer2F.length > 0) {
+    var f2Ord = fer2F.slice().sort(function(a,b) { return dataToNum(b.inicio) - dataToNum(a.inicio); });
+    html += '<div class="rel-secao">' +
+      '<div class="rel-secao-title">🌴 Férias <span class="tag">' + fer2F.length + '</span></div>' +
+      '<table><thead><tr><th>Início</th><th>Fim</th><th>Retorno</th><th>Dias</th><th>Status</th></tr></thead><tbody>' +
+      f2Ord.map(function(f) {
+        return '<tr>' +
+          '<td><b>' + f.inicio + '</b></td>' +
+          '<td>' + f.fim + '</td>' +
+          '<td>' + f.retorno + '</td>' +
+          '<td>' + f.dias + '</td>' +
+          '<td>' + f.status + '</td>' +
+        '</tr>';
+      }).join('') +
+      '</tbody></table>' +
+    '</div>';
   }
 
-  // Rodapé
-  html += `
-    <div style="margin-top:24px; padding-top:14px; border-top:2px solid #0f172a; text-align:center; font-size:10px; color:#94a3b8;">
-      <p>Sistema de Banco de Horas · Documento com validade documental</p>
-      <p>Emitido em ${agora}</p>
-    </div>
-  `;
+  if (totalLanc === 0) {
+    html += '<div class="empty" style="padding:32px;">' +
+      '<span class="empty-icon">📭</span>' +
+      'Nenhum lançamento no período selecionado.' +
+    '</div>';
+  }
+
+  html += '<div style="margin-top:24px; padding-top:14px; border-top:2px solid #0f172a; text-align:center; font-size:10px; color:#94a3b8;">' +
+    '<p>Sistema de Banco de Horas</p>' +
+    '<p>Emitido em ' + agora + '</p>' +
+  '</div>';
 
   document.getElementById('modal-body').innerHTML = html;
-}
-
-/* ============================================================
-   ADICIONAR / REMOVER ITENS (genérico para todos os modais)
-   ============================================================ */
-function adicionarItemAtual() {
-  const tipo = modal.tipo;
-  if (tipo === 'faltas') {
-    modal.atuais.push({ data: '', comAtestado: false, observacao: '', _original: false });
-    renderFaltasModal();
-  } else if (tipo === 'folgas') {
-    const nomeL = modal.empNome.toLowerCase();
-    const pendentes = feriados.filter(f => f.funcionario.toLowerCase() === nomeL && f.status === 'pendente');
-    modal.atuais.push({
-      data: '',
-      origem: pendentes.length > 0 ? 'feriado' : 'banco',
-      feriadoVinculado: pendentes.length > 0 ? pendentes[0]._row : null,
-      _original: false
-    });
-    renderFolgasModal();
-  } else if (tipo === 'feriados') {
-    modal.atuais.push({ data: '', _original: false });
-    renderFeriadosModal();
-  } else if (tipo === 'advertencias') {
-    modal.atuais.push({ data: '', motivo: '', _original: false });
-    renderAdvertenciasModal();
-  } else if (tipo === 'ferias') {
-    modal.atuais.push({ inicio: '', dias: '', status: 'agendada', _original: false });
-    renderFeriasModal();
-  }
-}
-
-function removerItemAtual(i) {
-  if (!confirm('Remover esta linha? (só será apagada ao clicar em Salvar)')) return;
-  modal.atuais.splice(i, 1);
-  const tipo = modal.tipo;
-  if (tipo === 'faltas') renderFaltasModal();
-  else if (tipo === 'folgas') renderFolgasModal();
-  else if (tipo === 'feriados') renderFeriadosModal();
-  else if (tipo === 'advertencias') renderAdvertenciasModal();
-  else if (tipo === 'ferias') renderFeriasModal();
-}
-
-/* ============================================================
-   SALVAR MODAL (roteador)
-   ============================================================ */
-async function salvarModalAtual() {
-  const tipo = modal.tipo;
-  if (tipo === 'faltas') await salvarFaltas();
-  else if (tipo === 'folgas') await salvarFolgas();
-  else if (tipo === 'feriados') await salvarFeriados();
-  else if (tipo === 'advertencias') await salvarAdvertencias();
-  else if (tipo === 'bancohe') await salvarBancoHE();
-  else if (tipo === 'ferias') await salvarFerias();
-}
-
-/* ============================================================
-   SALVAR — FALTAS
-   ============================================================ */
-async function salvarFaltas() {
-  const btn = document.getElementById('modal-save-btn');
-  btn.disabled = true;
-  btn.textContent = 'Salvando...';
-
-  const emp = modal.empNome;
-  const erros = [];
-  let criadas = 0, apagadas = 0;
-
-  try {
-    // Remove as originais que sumiram ou mudaram
-    const originais = modal.originais;
-    const atuais = modal.atuais;
-
-    // Apaga TODAS as originais (vamos recriar tudo)
-    for (const orig of originais) {
-      const r = await api('deleteFalta', { rowIndex: orig._row });
-      if (r.ok) apagadas++;
-      else erros.push('Apagar: ' + (r.error || ''));
-    }
-
-    // Cria TODAS as atuais (só as que têm data)
-    for (const f of atuais) {
-      if (!f.data || !f.data.trim()) continue;
-      const r = await api('addFalta', {
-        funcionario: emp,
-        data: f.data,
-        comAtestado: f.comAtestado,
-        observacao: f.observacao || ''
-      });
-      if (r.ok) criadas++;
-      else erros.push('Criar ' + f.data + ': ' + (r.error || ''));
-    }
-
-    if (erros.length) toast(`⚠️ ${criadas} criada(s), ${apagadas} apagada(s), ${erros.length} erro(s)`, 'err');
-    else toast(`✅ ${criadas} falta(s) salva(s)`, 'ok');
-
-    await recarregarTudo();
-    await carregarFaltasModal();
-  } catch (e) {
-    toast('Erro: ' + e.message, 'err');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '💾 Salvar Faltas';
-  }
-}
-
-/* ============================================================
-   SALVAR — FOLGAS
-   ============================================================ */
-async function salvarFolgas() {
-  const btn = document.getElementById('modal-save-btn');
-  btn.disabled = true;
-  btn.textContent = 'Salvando...';
-
-  const emp = modal.empNome;
-  const erros = [];
-  let criadas = 0, apagadas = 0;
-
-  try {
-    const originais = modal.originais;
-    const atuais = modal.atuais;
-
-    // Apaga todas as originais
-    for (const orig of originais) {
-      const r = await api('deleteFolga', { rowIndex: orig._row });
-      if (r.ok) apagadas++;
-      else erros.push('Apagar: ' + (r.error || ''));
-    }
-
-    // Cria todas as atuais
-    for (const f of atuais) {
-      if (!f.data || !f.data.trim()) continue;
-      const payload = {
-        funcionario: emp,
-        data: f.data,
-        origem: f.origem
-      };
-      if (f.origem === 'feriado') {
-        if (!f.feriadoVinculado) {
-          erros.push('Folga ' + f.data + ': nenhum feriado selecionado');
-          continue;
-        }
-        payload.feriadoRow = f.feriadoVinculado;
-      }
-      const r = await api('addFolga', payload);
-      if (r.ok) criadas++;
-      else erros.push('Criar ' + f.data + ': ' + (r.error || ''));
-    }
-
-    if (erros.length) toast(`⚠️ ${criadas} criada(s), ${apagadas} apagada(s), ${erros.length} erro(s)`, 'err');
-    else toast(`✅ ${criadas} folga(s) salva(s)`, 'ok');
-
-    await recarregarTudo();
-    await carregarFolgasModal();
-  } catch (e) {
-    toast('Erro: ' + e.message, 'err');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '💾 Salvar Folgas';
-  }
-}
-
-/* ============================================================
-   SALVAR — FERIADOS
-   ============================================================ */
-async function salvarFeriados() {
-  const btn = document.getElementById('modal-save-btn');
-  btn.disabled = true;
-  btn.textContent = 'Salvando...';
-
-  const emp = modal.empNome;
-  const erros = [];
-  let criados = 0, apagados = 0;
-
-  try {
-    const originais = modal.originais;
-    const atuais = modal.atuais;
-
-    // Apaga os originais
-    for (const orig of originais) {
-      const r = await api('deleteFeriado', { rowIndex: orig._row });
-      if (r.ok) apagados++;
-      else erros.push('Apagar: ' + (r.error || ''));
-    }
-
-    // Cria os atuais
-    for (const f of atuais) {
-      if (!f.data || !f.data.trim()) continue;
-      const r = await api('addFeriado', {
-        funcionario: emp,
-        data: f.data
-      });
-      if (r.ok) criados++;
-      else erros.push('Criar ' + f.data + ': ' + (r.error || ''));
-    }
-
-    if (erros.length) toast(`⚠️ ${criados} criado(s), ${apagados} apagado(s), ${erros.length} erro(s)`, 'err');
-    else toast(`✅ ${criados} feriado(s) salvo(s)`, 'ok');
-
-    await recarregarTudo();
-    await carregarFeriadosModal();
-  } catch (e) {
-    toast('Erro: ' + e.message, 'err');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '💾 Salvar Feriados';
-  }
-}
-
-/* ============================================================
-   SALVAR — ADVERTÊNCIAS
-   ============================================================ */
-async function salvarAdvertencias() {
-  const btn = document.getElementById('modal-save-btn');
-  btn.disabled = true;
-  btn.textContent = 'Salvando...';
-
-  const emp = modal.empNome;
-  const erros = [];
-  let criadas = 0, apagadas = 0;
-
-  try {
-    const originais = modal.originais;
-    const atuais = modal.atuais;
-
-    for (const orig of originais) {
-      const r = await api('deleteAdvertencia', { rowIndex: orig._row });
-      if (r.ok) apagadas++;
-      else erros.push('Apagar: ' + (r.error || ''));
-    }
-
-    for (const a of atuais) {
-      if (!a.data || !a.data.trim() || !a.motivo || !a.motivo.trim()) continue;
-      const r = await api('addAdvertencia', {
-        funcionario: emp,
-        data: a.data,
-        motivo: a.motivo
-      });
-      if (r.ok) criadas++;
-      else erros.push('Criar ' + a.data + ': ' + (r.error || ''));
-    }
-
-    if (erros.length) toast(`⚠️ ${criadas} criada(s), ${apagadas} apagada(s), ${erros.length} erro(s)`, 'err');
-    else toast(`✅ ${criadas} advertência(s) salva(s)`, 'ok');
-
-    await recarregarTudo();
-    await carregarAdvertenciasModal();
-  } catch (e) {
-    toast('Erro: ' + e.message, 'err');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '💾 Salvar Advertências';
-  }
-}
-
-/* ============================================================
-   SALVAR — BANCO / HE
-   ============================================================ */
-async function salvarBancoHE() {
-  const btn = document.getElementById('modal-save-btn');
-  btn.disabled = true;
-  btn.textContent = 'Salvando...';
-
-  const emp = modal.empNome;
-  const mesAno = modal.mes + '/' + modal.ano;
-  const erros = [];
-  let criados = 0, apagados = 0;
-
-  try {
-    const originais = modal.ctrlOriginais;
-    const atuais = modal.ctrlAtuais;
-
-    // Apaga o controle original (só o "principal", não os de pagamento)
-    for (const orig of originais) {
-      // Só apaga se for o "lançamento do mês" (não tem obs de pagamento)
-      if (!orig.observacao.includes('HE paga')) {
-        const r = await api('deleteControle', { rowIndex: orig._row });
-        if (r.ok) apagados++;
-        else erros.push('Apagar: ' + (r.error || ''));
-      }
-    }
-
-    // Cria os atuais
-    for (const c of atuais) {
-      const hasBH = c.saldoBanco && c.saldoBanco.trim();
-      const hasHE = c.horaExtra && c.horaExtra.trim();
-      const hasObs = c.observacao && c.observacao.trim();
-
-      if (!hasBH && !hasHE && !hasObs) continue;
-
-      const r = await api('addControle', {
-        funcionario: emp,
-        mesAno: mesAno,
-        saldoBanco: hasBH ? c.saldoBanco.replace(',', '.') : '',
-        horaExtra: hasHE ? c.horaExtra.replace(',', '.') : '',
-        observacao: hasObs ? c.observacao : '',
-        lancadoPor: sessNome || 'admin'
-      });
-      if (r.ok) criados++;
-      else erros.push('Criar: ' + (r.error || ''));
-    }
-
-    if (erros.length) toast(`⚠️ ${criados} salvo(s), ${apagados} apagado(s), ${erros.length} erro(s)`, 'err');
-    else toast(`✅ Banco/HE salvos`, 'ok');
-
-    await recarregarTudo();
-    await carregarBancoHEModal();
-  } catch (e) {
-    toast('Erro: ' + e.message, 'err');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '💾 Salvar';
-  }
-}
-
-/* ============================================================
-   SALVAR — FÉRIAS
-   ============================================================ */
-async function salvarFerias() {
-  const btn = document.getElementById('modal-save-btn');
-  btn.disabled = true;
-  btn.textContent = 'Salvando...';
-
-  const emp = modal.empNome;
-  const erros = [];
-  let criadas = 0, apagadas = 0;
-
-  try {
-    const originais = modal.originais;
-    const atuais = modal.atuais;
-
-    for (const orig of originais) {
-      const r = await api('deleteFerias', { rowIndex: orig._row });
-      if (r.ok) apagadas++;
-      else erros.push('Apagar: ' + (r.error || ''));
-    }
-
-    for (const f of atuais) {
-      if (!f.inicio || !f.inicio.trim() || !f.dias || !f.dias.trim()) continue;
-      const r = await api('addFerias', {
-        funcionario: emp,
-        inicio: f.inicio,
-        dias: f.dias,
-        status: f.status || 'agendada'
-      });
-      if (r.ok) criadas++;
-      else erros.push('Criar ' + f.inicio + ': ' + (r.error || ''));
-    }
-
-    if (erros.length) toast(`⚠️ ${criadas} criada(s), ${apagadas} apagada(s), ${erros.length} erro(s)`, 'err');
-    else toast(`✅ ${criadas} período(s) de férias salvo(s)`, 'ok');
-
-    await recarregarTudo();
-    await carregarFeriasModal();
-  } catch (e) {
-    toast('Erro: ' + e.message, 'err');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '💾 Salvar Férias';
-  }
 }
 
 /* ============================================================
    GERENCIAR PESSOAS
    ============================================================ */
 function limparFormFunc() {
-  ['f-id','f-nome','f-senha','f-admissao','f-obs'].forEach(id => document.getElementById(id).value = '');
+  ['f-id','f-nome','f-senha','f-admissao','f-obs'].forEach(function(id) {
+    document.getElementById(id).value = '';
+  });
   document.getElementById('f-tipo').value = 'funcionario';
   document.getElementById('func-editing-id').value = '';
   document.getElementById('form-func-title').textContent = 'Nova Pessoa';
@@ -2592,7 +2680,7 @@ function limparFormFunc() {
 }
 
 function editarFunc(id) {
-  const f = cadastro.find(c => c.id === id);
+  var f = cadastro.filter(function(c) { return c.id === id; })[0];
   if (!f) return;
   document.getElementById('f-id').value = f.id;
   document.getElementById('f-id').disabled = true;
@@ -2608,37 +2696,114 @@ function editarFunc(id) {
 }
 
 async function salvarPessoa() {
-  const editId = document.getElementById('func-editing-id').value;
-  const id     = document.getElementById('f-id').value.trim().toLowerCase();
-  const nome   = document.getElementById('f-nome').value.trim();
-  const tipo   = document.getElementById('f-tipo').value;
-  const senha  = document.getElementById('f-senha').value.trim();
-  const adm    = document.getElementById('f-admissao').value.trim();
-  const obs    = document.getElementById('f-obs').value.trim();
+  var editId = document.getElementById('func-editing-id').value;
+  var id     = document.getElementById('f-id').value.trim().toLowerCase();
+  var nome   = document.getElementById('f-nome').value.trim();
+  var tipo   = document.getElementById('f-tipo').value;
+  var senha  = document.getElementById('f-senha').value.trim();
+  var adm    = document.getElementById('f-admissao').value.trim();
+  var obs    = document.getElementById('f-obs').value.trim();
   if (!id || !nome || !senha) return toast('Preencha ID, Nome e Senha', 'err');
 
-  let r;
-  if (editId) r = await api('updateCadastro', { id: editId, nome, tipo, senha, data_admissao: adm, observacao: obs });
-  else r = await api('addCadastro', { id, nome, tipo, senha, data_admissao: adm, observacao: obs });
+  var r;
+  if (editId) r = await api('updateCadastro', { id: editId, nome: nome, tipo: tipo, senha: senha, data_admissao: adm, observacao: obs });
+  else r = await api('addCadastro', { id: id, nome: nome, tipo: tipo, senha: senha, data_admissao: adm, observacao: obs });
 
   if (r.ok) { toast('Salvo!'); limparFormFunc(); await recarregarTudo(); }
   else toast(r.error || 'Erro', 'err');
 }
 
 async function inativarFunc(id) {
-  const f = cadastro.find(c => c.id === id);
-  if (!confirm(`Desativar "${f.nome}"?`)) return;
-  const r = await api('setStatusCadastro', { id, status: 'inativo' });
+  var f = cadastro.filter(function(c) { return c.id === id; })[0];
+  if (!confirm('Desativar "' + f.nome + '"?')) return;
+  var r = await api('setStatusCadastro', { id: id, status: 'inativo' });
   if (r.ok) { toast('Inativado'); await recarregarTudo(); }
   else toast(r.error || 'Erro', 'err');
 }
 
 async function reativarFunc(id) {
-  const f = cadastro.find(c => c.id === id);
-  if (!confirm(`Reativar "${f.nome}"?`)) return;
-  const r = await api('setStatusCadastro', { id, status: 'ativo' });
+  var f = cadastro.filter(function(c) { return c.id === id; })[0];
+  if (!confirm('Reativar "' + f.nome + '"?')) return;
+  var r = await api('setStatusCadastro', { id: id, status: 'ativo' });
   if (r.ok) { toast('Reativado'); await recarregarTudo(); }
   else toast(r.error || 'Erro', 'err');
+}
+
+/* ============================================================
+   RELATÓRIO CONTABILIDADE
+   ============================================================ */
+function initContab() {
+  var selMes = document.getElementById('contab-mes');
+  var selAno = document.getElementById('contab-ano');
+  if (selMes.options.length === 0) {
+    var padrao = mesPadrao();
+    selMes.innerHTML = getMesesOptions(padrao.mes);
+    selAno.innerHTML = getAnosOptions(padrao.ano);
+  }
+}
+
+function gerarRelatorioContab() {
+  var mes = document.getElementById('contab-mes').value;
+  var ano = document.getElementById('contab-ano').value;
+  var mesAno = mes + '/' + ano;
+
+  if (funcionarios.length === 0) {
+    document.getElementById('contab-output').innerHTML = '<div class="empty"><span class="empty-icon">📭</span>Nenhum funcionário ativo.</div>';
+    return;
+  }
+
+  var linhas = [];
+  linhas.push('📊 RELATÓRIO MENSAL — ' + nomeMes(mes).toUpperCase() + '/' + ano);
+  linhas.push('Gerado em: ' + new Date().toLocaleString('pt-BR'));
+  linhas.push('');
+
+  var algumComDados = false;
+
+  funcionarios.forEach(function(f) {
+    var nomeL = f.nome.toLowerCase();
+
+    // Faltas sem atestado
+    var faltasInjust = faltas
+      .filter(function(x) { return x.funcionario.toLowerCase() === nomeL && x.data.slice(-7) === mesAno && !x.comAtestado; })
+      .sort(function(a,b) { return dataToNum(a.data) - dataToNum(b.data); });
+
+    // HE do mês: soma real
+    var ctrlMes = controle.filter(function(c) { return c.funcionario.toLowerCase() === nomeL && c.mesAno === mesAno; });
+    var saldoHE = ctrlMes.reduce(function(s,c) { return s + c.horaExtra; }, 0);
+
+    // Critérios: só aparece se tiver falta sem atestado OU saldo HE != 0
+    var temFaltaInjust = faltasInjust.length > 0;
+    var temHE = Math.abs(saldoHE) > 0.001;
+
+    if (!temFaltaInjust && !temHE) return;
+
+    algumComDados = true;
+    linhas.push('👤 ' + f.nome);
+    linhas.push('─────────────────────────────');
+
+    if (temFaltaInjust) {
+      linhas.push('❌ Faltas SEM atestado (' + faltasInjust.length + '):');
+      faltasInjust.forEach(function(x) {
+        linhas.push('   • ' + x.data + ' (' + getDayOfWeek(x.data) + ')');
+      });
+    }
+
+    if (temHE) {
+      if (saldoHE > 0.001) linhas.push('💵 Horas Extras: ' + fmtHoras(saldoHE) + ' (a pagar)');
+      else if (saldoHE < -0.001) linhas.push('💵 Horas Extras: ' + fmtHoras(Math.abs(saldoHE)) + ' (paga)');
+    }
+
+    linhas.push('');
+  });
+
+  if (!algumComDados) {
+    linhas.push('ℹ️ Nenhum funcionário com falta sem atestado ou hora extra neste mês.');
+  }
+
+  linhas.push('─────────────────────────────');
+  linhas.push('Fim do relatório.');
+
+  document.getElementById('contab-output').innerHTML = '<div class="rel-contab">' + escapeHtml(linhas.join('\n')) + '</div>';
 }
 
 /* ============================================================
@@ -2650,6 +2815,7 @@ function logout() { sessionStorage.clear(); location.href = 'index.html'; }
    INICIALIZA
    ============================================================ */
 recarregarTudo();
+initContab();
 </script>
 </body>
 </html>
