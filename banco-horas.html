@@ -1006,11 +1006,12 @@ async function carregarFeriados() {
       data: (r[1]||'').toString().trim(),
       folgaVinculada: parseInt(r[2]) || 0,
       status: (r[3]||'pendente').toString().trim().toLowerCase(),
+      criadoEm: (r[4]||'').toString().trim(),          // E — preservado
+      observacao: (r[5]||'').toString().trim(),        // F — obs da compra
       _row: i + 2
     };
   }).filter(function(f) { return f.funcionario; });
 }
-
 async function carregarFolgas() {
   var linhas = await lerAba('Folgas');
   folgas = linhas.map(function(r, i) {
@@ -1758,10 +1759,20 @@ function renderFeriadosModal() {
     itens = '<div class="empty-row">Nenhum feriado lançado neste mês</div>';
   } else {
     itens = lista.map(function(f) {
-      return '<div class="existing-item">' +
+      var statusTxt = '⏳ Pendente';
+      var cls = '';
+      if (f.status === 'compensado') statusTxt = '✅ Compensado';
+      else if (f.status === 'comprado') { statusTxt = '💰 Comprado'; cls = 'pago'; }
+
+      var obsHtml = f.observacao
+        ? '<span class="sub" style="color:#92400e;">💬 ' + escapeHtml(f.observacao) + '</span>'
+        : '';
+
+      return '<div class="existing-item ' + cls + '">' +
         '<div class="info">' +
           '<span class="main">' + f.data + ' <small style="font-weight:400;color:#94a3b8;">(' + getDayOfWeek(f.data) + ')</small></span>' +
-          '<span class="sub">' + (f.status === 'compensado' ? '✅ Compensado' : '⏳ Pendente') + '</span>' +
+          '<span class="sub">' + statusTxt + '</span>' +
+          obsHtml +
         '</div>' +
         '<div class="acoes">' +
           '<button class="del" onclick="excluirFeriado(' + f._row + ', \'' + escapeHtml(f.data) + '\')" title="Excluir">🗑</button>' +
@@ -1773,9 +1784,6 @@ function renderFeriadosModal() {
   var html = '<div class="section">' +
     '<div class="section-head">' +
       '<div class="section-title">🏖️ Feriados lançados em ' + modal.mes + '/' + modal.ano + ' <span class="count">' + lista.length + '</span></div>' +
-    '</div>' +
-    '<div style="background:#fffbeb; padding:10px 14px; border-radius:8px; font-size:12px; color:#92400e; margin-bottom:10px;">' +
-      'ℹ️ O status (pendente/compensado) é atualizado automaticamente ao lançar/excluir folga vinculada.' +
     '</div>' +
     '<div>' + itens + '</div>' +
   '</div>' +
@@ -1835,24 +1843,63 @@ function abrirModalFeriadosPendentes(empId) {
 
   var html = '';
   if (pendentes.length === 0) {
-    html = '<div class="empty"><span class="empty-icon">✅</span>Nenhum feriado pendente. Tudo compensado!</div>';
+    html = '<div class="empty"><span class="empty-icon">✅</span>Nenhum feriado pendente.</div>';
   } else {
     var linhas = pendentes.map(function(f) {
-      return '<tr><td><b>' + f.data + '</b></td><td>' + getDayOfWeek(f.data) + '</td></tr>';
+      return '<tr>' +
+        '<td><b>' + f.data + '</b></td>' +
+        '<td>' + getDayOfWeek(f.data) + '</td>' +
+        '<td style="text-align:right;">' +
+          '<button class="btn-sm success" onclick="abrirMiniComprarFeriado(' + f._row + ', \'' + escapeHtml(f.data) + '\')">💰 Comprar</button>' +
+        '</td>' +
+      '</tr>';
     }).join('');
     html = '<div class="section">' +
       '<div class="section-head">' +
         '<div class="section-title">🏖️ Feriados Pendentes <span class="count">' + pendentes.length + '</span></div>' +
       '</div>' +
       '<div style="background:#fffbeb; padding:10px 14px; border-radius:8px; font-size:12px; color:#92400e; margin-bottom:12px;">' +
-        'ℹ️ Estes feriados foram trabalhados e ainda não foram compensados com folga.' +
+        'ℹ️ Compre o feriado (pago em dinheiro) ou lance uma folga compensatória.' +
       '</div>' +
-      '<table><thead><tr><th>Data</th><th>Dia da Semana</th></tr></thead><tbody>' + linhas + '</tbody></table>' +
+      '<table><thead><tr><th>Data</th><th>Dia</th><th style="text-align:right;">Ação</th></tr></thead><tbody>' + linhas + '</tbody></table>' +
     '</div>';
   }
-  abrirModal('🏖️ Feriados Pendentes — ' + emp.nome, 'Feriados trabalhados aguardando compensação', { body: html });
+  abrirModal('🏖️ Feriados Pendentes — ' + emp.nome, 'Compensar com folga ou comprar', { body: html });
 }
 
+
+ function abrirMiniComprarFeriado(rowIndex, dataLabel) {
+  var campos =
+    '<div style="background:#fffbeb; padding:10px 12px; border-radius:8px; font-size:12px; color:#92400e; margin-bottom:8px;">' +
+      '💡 O feriado de <b>' + escapeHtml(dataLabel) + '</b> será marcado como <b>comprado</b> e sairá dos pendentes.' +
+    '</div>' +
+    '<div><label>Observação da compra</label>' +
+      '<input type="text" id="compra-feriado-obs" placeholder="Ex: pago em 12/12/2026 — R$ 120,00">' +
+    '</div>';
+
+  abrirMiniModal('💰 Comprar Feriado — ' + escapeHtml(dataLabel), campos, async function() {
+    var obs = document.getElementById('compra-feriado-obs').value.trim();
+    var empIdAtual = modal.empId;
+
+    var r = await api('comprarFeriado', {
+      rowIndex: rowIndex,
+      observacao: obs,
+      lancadoPor: sessNome || 'admin'
+    });
+
+    if (r.ok) {
+      toast('✅ Feriado comprado', 'ok');
+      fecharMiniModal();
+      await carregarFeriados();
+      renderBanco();
+      if (empIdAtual) abrirModalFeriadosPendentes(empIdAtual);
+    } else {
+      toast('❌ ' + (r.error || 'Erro'), 'err');
+    }
+  });
+}
+
+ 
 /* ============================================================
    MODAL — RELATÓRIO BANCO
    ============================================================ */
